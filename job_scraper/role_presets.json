@@ -253,15 +253,187 @@
     }
   ],
   "locations": [
-    "Gothenburg, Sweden",
-    "Stockholm, Sweden",
-    "Malmö, Sweden",
-    "Copenhagen, Denmark",
-    "Berlin, Germany",
-    "Munich, Germany",
-    "London, United Kingdom",
-    "Helsinki, Finland",
-    "Oslo, Norway",
-    "Barcelona, Spain"
+    {
+      "id": "se-got",
+      "label": "Gothenburg, Sweden",
+      "region": "EU",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "se-sto",
+      "label": "Stockholm, Sweden",
+      "region": "EU",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "se-mma",
+      "label": "Malmö, Sweden",
+      "region": "EU",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "dk-cph",
+      "label": "Copenhagen, Denmark",
+      "region": "EU",
+      "country": "DK",
+      "enabled": true
+    },
+    {
+      "id": "fi-hel",
+      "label": "Helsinki, Finland",
+      "region": "EU",
+      "country": "FI",
+      "enabled": true
+    },
+    {
+      "id": "no-osl",
+      "label": "Oslo, Norway",
+      "region": "EU",
+      "country": "NO",
+      "enabled": true
+    },
+    {
+      "id": "uk-lon",
+      "label": "London, United Kingdom",
+      "region": "EU",
+      "country": "UK",
+      "enabled": true
+    },
+    {
+      "id": "de-ber",
+      "label": "Berlin, Germany",
+      "region": "EU",
+      "country": "DE",
+      "enabled": true
+    },
+    {
+      "id": "de-muc",
+      "label": "Munich, Germany",
+      "region": "EU",
+      "country": "DE",
+      "enabled": true
+    },
+    {
+      "id": "es-mad",
+      "label": "Madrid, Spain",
+      "region": "EU",
+      "country": "ES",
+      "enabled": false
+    },
+    {
+      "id": "es-bcn",
+      "label": "Barcelona, Spain",
+      "region": "EU",
+      "country": "ES",
+      "enabled": true
+    },
+    {
+      "id": "pt-lis",
+      "label": "Lisbon, Portugal",
+      "region": "EU",
+      "country": "PT",
+      "enabled": false
+    },
+    {
+      "id": "pt-opo",
+      "label": "Porto, Portugal",
+      "region": "EU",
+      "country": "PT",
+      "enabled": false
+    },
+    {
+      "id": "pl-waw",
+      "label": "Warsaw, Poland",
+      "region": "EU",
+      "country": "PL",
+      "enabled": false
+    },
+    {
+      "id": "us-nyc",
+      "label": "New York, New York, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-sf",
+      "label": "San Francisco, California, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-sea",
+      "label": "Seattle, Washington, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-aus",
+      "label": "Austin, Texas, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-bos",
+      "label": "Boston, Massachusetts, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-chi",
+      "label": "Chicago, Illinois, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-la",
+      "label": "Los Angeles, California, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "us-dc",
+      "label": "Washington, DC, United States",
+      "region": "US",
+      "country": "US",
+      "enabled": false
+    },
+    {
+      "id": "cl-scl",
+      "label": "Santiago, Chile",
+      "region": "LA",
+      "country": "CL",
+      "enabled": false
+    },
+    {
+      "id": "br-spo",
+      "label": "São Paulo, Brazil",
+      "region": "LA",
+      "country": "BR",
+      "enabled": false
+    },
+    {
+      "id": "br-rio",
+      "label": "Rio de Janeiro, Brazil",
+      "region": "LA",
+      "country": "BR",
+      "enabled": false
+    },
+    {
+      "id": "br-bsb",
+      "label": "Brasília, Brazil",
+      "region": "LA",
+      "country": "BR",
+      "enabled": false
+    }
   ]
 }

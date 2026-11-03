@@ -248,9 +248,29 @@ class App(tk.Tk):
         ttk.Button(add_row, text="+ Añadir", command=self.add_custom_role).pack(side=tk.LEFT)
         ttk.Button(add_row, text="💾 Guardar lista", command=self.save_presets).pack(side=tk.LEFT, padx=8)
 
-        ttk.Label(right, text="Locations (una por línea — también se guardan)").pack(anchor=tk.W)
-        self.locs_txt = tk.Text(right, height=16, wrap=tk.WORD)
-        self.locs_txt.pack(fill=tk.BOTH, expand=True)
+        head_r = ttk.Frame(right)
+        head_r.pack(fill=tk.X)
+        ttk.Label(head_r, text="Ciudades (marca las que quieres)").pack(side=tk.LEFT)
+        ttk.Button(head_r, text="EU", command=lambda: self._set_locs_by_region("EU", True)).pack(side=tk.RIGHT, padx=2)
+        ttk.Button(head_r, text="US", command=lambda: self._set_locs_by_region("US", True)).pack(side=tk.RIGHT, padx=2)
+        ttk.Button(head_r, text="LA", command=lambda: self._set_locs_by_region("LA", True)).pack(side=tk.RIGHT, padx=2)
+        ttk.Button(head_r, text="Todas off", command=lambda: self._set_all_locs(False)).pack(side=tk.RIGHT, padx=2)
+
+        locs_wrap = ttk.Frame(right)
+        locs_wrap.pack(fill=tk.BOTH, expand=True)
+        self.locs_canvas = tk.Canvas(locs_wrap, highlightthickness=0)
+        locs_sb = ttk.Scrollbar(locs_wrap, orient=tk.VERTICAL, command=self.locs_canvas.yview)
+        self.locs_inner = ttk.Frame(self.locs_canvas)
+        self.locs_inner.bind(
+            "<Configure>",
+            lambda e: self.locs_canvas.configure(scrollregion=self.locs_canvas.bbox("all")),
+        )
+        self.locs_canvas.create_window((0, 0), window=self.locs_inner, anchor="nw")
+        self.locs_canvas.configure(yscrollcommand=locs_sb.set)
+        self.locs_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        locs_sb.pack(side=tk.RIGHT, fill=tk.Y)
+        self.locs_count_lbl = ttk.Label(right, text="")
+        self.locs_count_lbl.pack(anchor=tk.W, pady=2)
 
         src_row = ttk.Frame(self.run_tab, padding=(8, 4))
         src_row.pack(fill=tk.X)
@@ -268,7 +288,7 @@ class App(tk.Tk):
         opts.pack(fill=tk.X)
         ttk.Label(opts, text="Días").pack(side=tk.LEFT)
         self.jobage = tk.StringVar(value="14")
-        ttk.Combobox(opts, textvariable=self.jobage, values=["7", "14", "30"], width=5, state="readonly").pack(
+        ttk.Combobox(opts, textvariable=self.jobage, values=["1", "3", "7", "14", "30"], width=5, state="readonly").pack(
             side=tk.LEFT, padx=4
         )
         ttk.Label(opts, text="Modo (LinkedIn)").pack(side=tk.LEFT, padx=(12, 0))
@@ -296,6 +316,7 @@ class App(tk.Tk):
         self._sort_col = None
         self._sort_desc = False
         self.role_vars: dict[str, tk.BooleanVar] = {}
+        self.loc_vars: dict[str, tk.BooleanVar] = {}
         self.presets: dict = {"roles": [], "locations": [], "defaults": {}}
         self.load_presets_into_ui()
 
@@ -325,10 +346,9 @@ class App(tk.Tk):
             self.src_linkedin.set(bool(srcs["linkedin"]))
         if "arbetsformedlingen" in srcs:
             self.src_af.set(bool(srcs["arbetsformedlingen"]))
-        locs = self.presets.get("locations") or []
-        self.locs_txt.delete("1.0", tk.END)
-        self.locs_txt.insert("1.0", "\n".join(locs))
+        self._normalize_locations_schema()
         self._rebuild_roles_checklist()
+        self._rebuild_locs_checklist()
 
     def _rebuild_roles_checklist(self) -> None:
         for child in self.roles_inner.winfo_children():
@@ -357,13 +377,96 @@ class App(tk.Tk):
         if hasattr(self, "roles_count_lbl"):
             self.roles_count_lbl.config(text=f"{n}/{total} roles activos")
 
+    def _normalize_locations_schema(self) -> None:
+        """Upgrade legacy string[] locations to {id,label,region,country,enabled}[]."""
+        locs = self.presets.get("locations") or []
+        if not locs:
+            return
+        if isinstance(locs[0], dict) and locs[0].get("label"):
+            return
+        # legacy: list of "City, Country" strings
+        upgraded = []
+        for i, item in enumerate(locs):
+            label = str(item).strip()
+            if not label:
+                continue
+            upgraded.append(
+                {
+                    "id": f"legacy-{i}",
+                    "label": label,
+                    "region": "EU",
+                    "country": "",
+                    "enabled": True,
+                }
+            )
+        self.presets["locations"] = upgraded
+
+    def _rebuild_locs_checklist(self) -> None:
+        for child in self.locs_inner.winfo_children():
+            child.destroy()
+        self.loc_vars = {}
+        # Group by region for readability
+        by_region: dict[str, list] = {"EU": [], "US": [], "LA": [], "OTHER": []}
+        for loc in self.presets.get("locations") or []:
+            region = str(loc.get("region") or "OTHER")
+            if region not in by_region:
+                region = "OTHER"
+            by_region[region].append(loc)
+        for region in ("EU", "US", "LA", "OTHER"):
+            items = by_region.get(region) or []
+            if not items:
+                continue
+            ttk.Label(self.locs_inner, text=f"— {region} —", foreground="#444").pack(anchor=tk.W, pady=(6, 2))
+            for loc in items:
+                lid = str(loc.get("id") or loc.get("label"))
+                label = str(loc.get("label") or "")
+                country = str(loc.get("country") or "")
+                var = tk.BooleanVar(value=bool(loc.get("enabled")))
+                self.loc_vars[lid] = var
+                row = ttk.Frame(self.locs_inner)
+                row.pack(fill=tk.X, anchor=tk.W, pady=1)
+                ttk.Checkbutton(row, variable=var, command=self._update_locs_count).pack(side=tk.LEFT)
+                tag = f"[{country}] " if country else ""
+                ttk.Label(row, text=f"{tag}{label}").pack(side=tk.LEFT)
+        self._update_locs_count()
+
+    def _update_locs_count(self) -> None:
+        n = sum(1 for v in self.loc_vars.values() if v.get())
+        total = len(self.loc_vars)
+        if hasattr(self, "locs_count_lbl"):
+            self.locs_count_lbl.config(text=f"{n}/{total} ciudades activas")
+
+    def _set_all_locs(self, value: bool) -> None:
+        for v in self.loc_vars.values():
+            v.set(value)
+        self._update_locs_count()
+
+    def _set_locs_by_region(self, region: str, value: bool) -> None:
+        for loc in self.presets.get("locations") or []:
+            lid = str(loc.get("id") or loc.get("label"))
+            if str(loc.get("region") or "") == region and lid in self.loc_vars:
+                self.loc_vars[lid].set(value)
+        self._update_locs_count()
+
+    def selected_location_labels(self) -> list[str]:
+        self._sync_enabled_from_ui()
+        out = []
+        for loc in self.presets.get("locations") or []:
+            if loc.get("enabled"):
+                label = str(loc.get("label") or "").strip()
+                if label:
+                    out.append(label)
+        return out
+
     def _sync_enabled_from_ui(self) -> None:
         for role in self.presets.get("roles") or []:
             rid = str(role.get("id") or role.get("title"))
             if rid in self.role_vars:
                 role["enabled"] = bool(self.role_vars[rid].get())
-        locs = [ln.strip() for ln in self.locs_txt.get("1.0", tk.END).splitlines() if ln.strip()]
-        self.presets["locations"] = locs
+        for loc in self.presets.get("locations") or []:
+            lid = str(loc.get("id") or loc.get("label"))
+            if lid in self.loc_vars:
+                loc["enabled"] = bool(self.loc_vars[lid].get())
         self.presets["defaults"] = {
             "jobage": int(self.jobage.get() or 14),
             "mode": self.mode.get(),
@@ -721,9 +824,9 @@ function filter(){{
         self._sync_enabled_from_ui()
         PRESETS.write_text(json.dumps(self.presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         queries = self.selected_query_titles()
-        locs = [ln.strip() for ln in self.locs_txt.get("1.0", tk.END).splitlines() if ln.strip()]
+        locs = self.selected_location_labels()
         if not queries or not locs:
-            messagebox.showwarning("Vacío", "Marca al menos 1 rol y 1 location.")
+            messagebox.showwarning("Vacío", "Marca al menos 1 rol y 1 ciudad.")
             return
         try:
             jobage = int(self.jobage.get())
