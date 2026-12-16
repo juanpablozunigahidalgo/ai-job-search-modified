@@ -1,28 +1,59 @@
 #!/usr/bin/env python3
 """
-Mini UI for LinkedIn battery results + searches.
-No Cursor needed. Double-click tools/RUN_JOB_GUI.cmd
+Job Battery GUIs — one window per portal.
+
+  LinkedIn:              tools/RUN_JOB_GUI_LINKEDIN.cmd
+  Arbetsförmedlingen:    tools/RUN_JOB_GUI_AF.cmd
+  Chooser:               tools/RUN_JOB_GUI.cmd
+
+Why two GUIs: AF can run more titles (official API) and uses Swedish job titles;
+LinkedIn stays English-first with workplace mode. Tabs open the job
+directly. Nothing sends F5: a reload is what triggers HTTP 429.
 
 Requires: Python 3.10+, bun on PATH (for Run search).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
 import sys
 import threading
-import webbrowser
 from datetime import datetime
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+
+from chrome_open import (  # noqa: E402
+    BROWSER_LABEL,
+    chrome_running,
+    estimate_paced_seconds,
+    find_chrome,
+    open_file_in_chrome,
+    open_urls_in_chrome,
+)
+from job_links_html import write_checklist  # noqa: E402
+
 RUNS = ROOT / "job_scraper" / "linkedin_runs"
+AF_RUNS = ROOT / "job_scraper" / "af_runs"
 CLI_LINKEDIN = ROOT / ".agents" / "skills" / "linkedin-search" / "cli" / "src" / "cli.ts"
 CLI_AF = ROOT / ".agents" / "skills" / "arbetsformedlingen-search" / "cli" / "src" / "cli.ts"
-PRESETS = ROOT / "job_scraper" / "role_presets.json"
+
+PORTAL_LINKEDIN = "linkedin"
+PORTAL_AF = "arbetsformedlingen"
+PORTAL_LABELS = {
+    PORTAL_LINKEDIN: "LinkedIn",
+    PORTAL_AF: "Arbetsförmedlingen",
+}
+
+
+def presets_path_for(portal: str) -> Path:
+    return ROOT / "job_scraper" / f"role_presets_{portal}.json"
 
 
 def latest_unique() -> Path | None:
@@ -38,19 +69,6 @@ def load_jobs(path: Path) -> list[dict]:
     if not isinstance(data, list):
         raise ValueError("JSON must be a list of jobs")
     return [j for j in data if isinstance(j, dict)]
-
-
-def find_chrome() -> str | None:
-    candidates = [
-        Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "Google/Chrome/Application/chrome.exe",
-        Path(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"))
-        / "Google/Chrome/Application/chrome.exe",
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
-    ]
-    for c in candidates:
-        if c.is_file():
-            return str(c)
-    return None
 
 
 def _hidden_run_kwargs() -> dict:
@@ -71,45 +89,16 @@ def _hidden_run_kwargs() -> dict:
     return kw
 
 
-def chrome_running() -> bool:
-    try:
-        out = subprocess.run(
-            ["tasklist", "/FI", "IMAGENAME eq chrome.exe"],
-            timeout=10,
-            **_hidden_run_kwargs(),
-        )
-        return "chrome.exe" in (out.stdout or "").lower()
-    except Exception:
-        return False
-
-
-def open_urls_in_chrome(urls: list[str]) -> None:
-    """Open URLs as Chrome tabs using your normal profile (LinkedIn cookies).
-
-    We do NOT auto-type LinkedIn passwords. Stay logged in once in Chrome;
-    later opens reuse that session. Prefer Chrome already open.
-    """
-    clean = [u.strip() for u in urls if u and str(u).strip().startswith("http")]
-    if not clean:
-        raise ValueError("No hay URLs válidas")
-    chrome = find_chrome()
-    if not chrome:
-        for u in clean:
-            webbrowser.open(u)
-        return
-
-    # Use Default profile so LinkedIn login cookies apply.
-    # If Chrome is already open with that profile, new tabs join that session.
-    base = [chrome, "--profile-directory=Default"]
-    for i in range(0, len(clean), 20):
-        chunk = clean[i : i + 20]
-        subprocess.Popen([*base, *chunk], close_fds=True)
-
-
 class App(tk.Tk):
-    def __init__(self) -> None:
+    def __init__(self, portal: str = PORTAL_LINKEDIN) -> None:
         super().__init__()
-        self.title("Job Battery — LinkedIn results")
+        if portal not in PORTAL_LABELS:
+            raise ValueError(f"Unknown portal: {portal}")
+        self.portal = portal
+        self.portal_label = PORTAL_LABELS[portal]
+        self.presets_path = presets_path_for(portal)
+        self.is_linkedin = portal == PORTAL_LINKEDIN
+        self.title(f"Job Battery — {self.portal_label}")
         self.geometry("1200x720")
         self.minsize(960, 560)
         self.jobs: list[dict] = []
@@ -135,27 +124,60 @@ class App(tk.Tk):
         ttk.Button(top, text="Abrir JSON…", command=self.open_file).pack(side=tk.LEFT)
         ttk.Button(top, text="Recargar último", command=self.reload_latest).pack(side=tk.LEFT, padx=4)
         ttk.Button(top, text="Abrir carpeta", command=lambda: os.startfile(RUNS)).pack(side=tk.LEFT, padx=4)
-        ttk.Button(top, text="HTML con links", command=self.export_html).pack(side=tk.LEFT, padx=4)
         ttk.Button(top, text="Exportar CSV", command=self.export_csv).pack(side=tk.LEFT, padx=4)
 
         top2 = ttk.Frame(self.view)
         top2.pack(fill=tk.X, pady=(0, 6))
-        ttk.Button(top2, text="▶ Abrir seleccionados en Chrome", command=self.open_selected_urls).pack(
-            side=tk.LEFT
-        )
-        ttk.Button(top2, text="▶▶ Abrir TODOS los filtrados en Chrome", command=self.open_all_filtered_urls).pack(
-            side=tk.LEFT, padx=8
-        )
-        ttk.Button(top2, text="Copiar links seleccionados", command=self.copy_selected_urls).pack(side=tk.LEFT, padx=4)
-        ttk.Button(top2, text="1) Login LinkedIn", command=self.open_linkedin_login).pack(side=tk.LEFT, padx=8)
+        ttk.Button(top2, text="⚡ Lista HTML (rápida)", command=self.open_checklist_html).pack(side=tk.LEFT)
+        if self.is_linkedin:
+            ttk.Button(top2, text="1) Login LinkedIn", command=self.open_linkedin_login).pack(
+                side=tk.LEFT, padx=8
+            )
+        ttk.Button(top2, text="Copiar links", command=self.copy_selected_urls).pack(side=tk.LEFT, padx=4)
+        open_chrome_label = "Chrome lento…" if self.is_linkedin else "▶ Abrir en Chrome (todas)"
+        ttk.Button(top2, text=open_chrome_label, command=self.open_selected_urls).pack(side=tk.LEFT, padx=8)
+        if not self.is_linkedin:
+            ttk.Button(top2, text="▶▶ Abrir TODOS (dump)", command=self.open_all_filtered_urls).pack(
+                side=tk.LEFT, padx=4
+            )
+        ttk.Button(top2, text="■ Parar Chrome", command=self.cancel_chrome_open).pack(side=tk.LEFT, padx=2)
+
+        pace = ttk.Frame(self.view)
+        pace.pack(fill=tk.X, pady=(0, 4))
+        ttk.Label(pace, text="Ritmo Chrome").pack(side=tk.LEFT)
+        # LinkedIn: paced by default. AF can use faster burst.
+        # LinkedIn: paced (anti-429). AF/Platsbanken: dump — open many tabs at once (no rate wall).
+        self.open_mode = tk.StringVar(value="paced" if self.is_linkedin else "dump")
+        ttk.Combobox(
+            pace,
+            textvariable=self.open_mode,
+            values=["paced", "burst", "dump"],
+            width=8,
+            state="readonly",
+        ).pack(side=tk.LEFT, padx=4)
+        ttk.Label(pace, text="Segundos entre pestañas").pack(side=tk.LEFT, padx=(10, 0))
+        self.tab_delay = tk.StringVar(value="3.0" if self.is_linkedin else "0")
+        ttk.Entry(pace, textvariable=self.tab_delay, width=5).pack(side=tk.LEFT, padx=4)
+        ttk.Label(
+            pace,
+            text=(
+                "LinkedIn: paced (anti-429). AF: dump = abrir muchas pestañas de golpe (OK)."
+                if self.is_linkedin
+                else "AF/Platsbanken: dump recomendado — no hay freno tipo LinkedIn."
+            ),
+            foreground="#555",
+        ).pack(side=tk.LEFT, padx=8)
 
         self.file_label = ttk.Label(self.view, text="Sin archivo", foreground="#666")
         self.file_label.pack(anchor=tk.W)
-        ttk.Label(
-            self.view,
-            text="Tip: primero «1) Login LinkedIn» (una vez) · deja Chrome abierto · luego abre jobs · Ctrl/Shift+clic = varios · clic en Link = uno",
-            foreground="#444",
-        ).pack(anchor=tk.W)
+        tip = (
+            "Lista HTML: ✕ descarta sin abrir · Abrir 10/20 = tandas · si cierras y reabres, recuerda progreso."
+            if self.is_linkedin
+            else "AF: geo hard-filter Göteborg/VG · roles AI estratégicos. Lista HTML o dump Chrome (todas las tabs)."
+        )
+        ttk.Label(self.view, text=tip, foreground="#444").pack(anchor=tk.W)
+        self._chrome_cancel = False
+        self._chrome_busy = False
 
         filt = ttk.Frame(self.view)
         filt.pack(fill=tk.X, pady=4)
@@ -218,27 +240,22 @@ class App(tk.Tk):
         left.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 8))
         right.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
-        # --- Roles checklist (persisted in role_presets.json) ---
+        # --- Roles checklist (persisted per portal) ---
         head_l = ttk.Frame(left)
         head_l.pack(fill=tk.X)
-        ttk.Label(head_l, text="Roles estratégicos (marca los que quieres buscar)").pack(side=tk.LEFT)
+        roles_title = (
+            "Roles (inglés — LinkedIn)"
+            if self.is_linkedin
+            else "Titlar (svenska — Platsbanken; puedes marcar más)"
+        )
+        ttk.Label(head_l, text=roles_title).pack(side=tk.LEFT)
         ttk.Button(head_l, text="Todos on", command=lambda: self._set_all_roles(True)).pack(side=tk.RIGHT, padx=2)
         ttk.Button(head_l, text="Todos off", command=lambda: self._set_all_roles(False)).pack(side=tk.RIGHT, padx=2)
         ttk.Button(head_l, text="Solo core+growth", command=self._enable_recommended).pack(side=tk.RIGHT, padx=2)
 
         roles_wrap = ttk.Frame(left)
         roles_wrap.pack(fill=tk.BOTH, expand=True)
-        self.roles_canvas = tk.Canvas(roles_wrap, highlightthickness=0)
-        roles_sb = ttk.Scrollbar(roles_wrap, orient=tk.VERTICAL, command=self.roles_canvas.yview)
-        self.roles_inner = ttk.Frame(self.roles_canvas)
-        self.roles_inner.bind(
-            "<Configure>",
-            lambda e: self.roles_canvas.configure(scrollregion=self.roles_canvas.bbox("all")),
-        )
-        self.roles_canvas.create_window((0, 0), window=self.roles_inner, anchor="nw")
-        self.roles_canvas.configure(yscrollcommand=roles_sb.set)
-        self.roles_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        roles_sb.pack(side=tk.RIGHT, fill=tk.Y)
+        self.roles_canvas, self.roles_inner = self._make_scrollable(roles_wrap)
 
         add_row = ttk.Frame(left)
         add_row.pack(fill=tk.X, pady=4)
@@ -250,65 +267,116 @@ class App(tk.Tk):
 
         head_r = ttk.Frame(right)
         head_r.pack(fill=tk.X)
-        ttk.Label(head_r, text="Ciudades (marca las que quieres)").pack(side=tk.LEFT)
-        ttk.Button(head_r, text="EU", command=lambda: self._set_locs_by_region("EU", True)).pack(side=tk.RIGHT, padx=2)
-        ttk.Button(head_r, text="US", command=lambda: self._set_locs_by_region("US", True)).pack(side=tk.RIGHT, padx=2)
-        ttk.Button(head_r, text="LA", command=lambda: self._set_locs_by_region("LA", True)).pack(side=tk.RIGHT, padx=2)
+        locs_title = "Ciudades (globales)" if self.is_linkedin else "Städer i Sverige"
+        ttk.Label(head_r, text=locs_title).pack(side=tk.LEFT)
+        if self.is_linkedin:
+            ttk.Button(head_r, text="EU", command=lambda: self._set_locs_by_region("EU", True)).pack(
+                side=tk.RIGHT, padx=2
+            )
+            ttk.Button(head_r, text="US", command=lambda: self._set_locs_by_region("US", True)).pack(
+                side=tk.RIGHT, padx=2
+            )
+            ttk.Button(head_r, text="LA", command=lambda: self._set_locs_by_region("LA", True)).pack(
+                side=tk.RIGHT, padx=2
+            )
+        else:
+            ttk.Button(head_r, text="SE on", command=lambda: self._set_locs_by_region("SE", True)).pack(
+                side=tk.RIGHT, padx=2
+            )
         ttk.Button(head_r, text="Todas off", command=lambda: self._set_all_locs(False)).pack(side=tk.RIGHT, padx=2)
 
         locs_wrap = ttk.Frame(right)
         locs_wrap.pack(fill=tk.BOTH, expand=True)
-        self.locs_canvas = tk.Canvas(locs_wrap, highlightthickness=0)
-        locs_sb = ttk.Scrollbar(locs_wrap, orient=tk.VERTICAL, command=self.locs_canvas.yview)
-        self.locs_inner = ttk.Frame(self.locs_canvas)
-        self.locs_inner.bind(
-            "<Configure>",
-            lambda e: self.locs_canvas.configure(scrollregion=self.locs_canvas.bbox("all")),
-        )
-        self.locs_canvas.create_window((0, 0), window=self.locs_inner, anchor="nw")
-        self.locs_canvas.configure(yscrollcommand=locs_sb.set)
-        self.locs_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        locs_sb.pack(side=tk.RIGHT, fill=tk.Y)
+        self.locs_canvas, self.locs_inner = self._make_scrollable(locs_wrap)
         self.locs_count_lbl = ttk.Label(right, text="")
         self.locs_count_lbl.pack(anchor=tk.W, pady=2)
 
         src_row = ttk.Frame(self.run_tab, padding=(8, 4))
         src_row.pack(fill=tk.X)
-        ttk.Label(src_row, text="Fuentes (marca las que quieres usar)").pack(side=tk.LEFT)
-        self.src_linkedin = tk.BooleanVar(value=True)
-        self.src_af = tk.BooleanVar(value=False)
-        ttk.Checkbutton(src_row, text="LinkedIn (global)", variable=self.src_linkedin).pack(side=tk.LEFT, padx=12)
-        ttk.Checkbutton(
+        ttk.Label(
             src_row,
-            text="Arbetsförmedlingen / Platsbanken (Suecia)",
-            variable=self.src_af,
-        ).pack(side=tk.LEFT, padx=4)
+            text=f"Fuente fija: {self.portal_label}  ·  presets → {self.presets_path.name}",
+            foreground="#333",
+        ).pack(side=tk.LEFT)
+        other = PORTAL_LINKEDIN if not self.is_linkedin else PORTAL_AF
+        other_label = PORTAL_LABELS[other]
+        ttk.Button(
+            src_row,
+            text=f"↗ Abrir GUI {other_label}",
+            command=lambda p=other: self.open_other_portal(p),
+        ).pack(side=tk.RIGHT, padx=4)
 
         opts = ttk.Frame(self.run_tab, padding=8)
         opts.pack(fill=tk.X)
         ttk.Label(opts, text="Días").pack(side=tk.LEFT)
-        self.jobage = tk.StringVar(value="14")
-        ttk.Combobox(opts, textvariable=self.jobage, values=["1", "3", "7", "14", "30"], width=5, state="readonly").pack(
-            side=tk.LEFT, padx=4
-        )
-        ttk.Label(opts, text="Modo (LinkedIn)").pack(side=tk.LEFT, padx=(12, 0))
+        self.jobage = tk.StringVar(value="14" if not self.is_linkedin else "3")
+        ttk.Combobox(
+            opts, textvariable=self.jobage, values=["1", "3", "7", "14", "30"], width=5, state="readonly"
+        ).pack(side=tk.LEFT, padx=4)
         self.mode = tk.StringVar(value="hybrid")
-        ttk.Combobox(opts, textvariable=self.mode, values=["hybrid", "onsite", "remote"], width=10, state="readonly").pack(
-            side=tk.LEFT, padx=4
-        )
+        if self.is_linkedin:
+            ttk.Label(opts, text="Modo (LinkedIn)").pack(side=tk.LEFT, padx=(12, 0))
+            ttk.Combobox(
+                opts,
+                textvariable=self.mode,
+                values=["hybrid", "onsite", "remote"],
+                width=10,
+                state="readonly",
+            ).pack(side=tk.LEFT, padx=4)
         ttk.Label(opts, text="Límite / búsqueda").pack(side=tk.LEFT, padx=(12, 0))
-        self.limit = tk.StringVar(value="8")
+        self.limit = tk.StringVar(value="10" if self.is_linkedin else "15")
         ttk.Entry(opts, textvariable=self.limit, width=5).pack(side=tk.LEFT, padx=4)
 
         self.run_btn = ttk.Button(opts, text="▶ Correr batería", command=self.start_battery)
         self.run_btn.pack(side=tk.LEFT, padx=12)
         self.roles_count_lbl = ttk.Label(opts, text="")
         self.roles_count_lbl.pack(side=tk.LEFT, padx=8)
-        ttk.Label(
-            self.run_tab,
-            text="Igual que los roles: ☑ LinkedIn y/o ☑ Arbetsförmedlingen. AF solo aplica a ciudades en Suecia.",
-            foreground="#555",
-        ).pack(anchor=tk.W, padx=8)
+        hint = (
+            "LinkedIn: títulos en inglés, ciudades globales, mode hybrid/onsite/remote."
+            if self.is_linkedin
+            else "AF: batería por títulos · o usa «Explorar categorías» (Data/IT + maskinteknik) → Lista HTML."
+        )
+        ttk.Label(self.run_tab, text=hint, foreground="#555").pack(anchor=tk.W, padx=8)
+
+        self.explore_vars: dict[str, tk.BooleanVar] = {}
+        if not self.is_linkedin:
+            explore = ttk.LabelFrame(
+                self.run_tab,
+                text="Explorar categorías Platsbanken (Yrke) → HTML checklist",
+                padding=8,
+            )
+            explore.pack(fill=tk.X, padx=8, pady=(4, 0))
+            cats = [
+                ("data-it", "Data/IT (todo el yrkesområde)"),
+                ("civil-maskin", "Civilingenjörsyrken inom maskinteknik"),
+                ("ingenjor-maskin", "Ingenjörer och tekniker inom maskinteknik"),
+                ("ovriga-civil", "Övriga civilingenjörsyrken"),
+                ("ovriga-ingenjor", "Övriga ingenjörer och tekniker"),
+            ]
+            row1 = ttk.Frame(explore)
+            row1.pack(fill=tk.X)
+            for key, label in cats:
+                var = tk.BooleanVar(value=True)
+                self.explore_vars[key] = var
+                ttk.Checkbutton(row1, text=label, variable=var).pack(side=tk.LEFT, padx=(0, 10))
+            row2 = ttk.Frame(explore)
+            row2.pack(fill=tk.X, pady=(6, 0))
+            ttk.Label(row2, text="Máx. anuncios").pack(side=tk.LEFT)
+            self.explore_limit = tk.StringVar(value="150")
+            ttk.Entry(row2, textvariable=self.explore_limit, width=6).pack(side=tk.LEFT, padx=4)
+            self.explore_days_lbl = ttk.Label(row2, text="")
+            self.explore_days_lbl.pack(side=tk.LEFT, padx=(12, 4))
+            self.explore_btn = ttk.Button(
+                row2, text="▶ Explorar → Lista HTML + Chrome", command=self.start_af_explore
+            )
+            self.explore_btn.pack(side=tk.LEFT, padx=12)
+            ttk.Label(
+                explore,
+                text="Fecha = campo Días de arriba (igual que la batería). Ciudades marcadas · HTML: ✕ descarta · Abrir TODOS (dump).",
+                foreground="#555",
+            ).pack(anchor=tk.W, pady=(4, 0))
+            self.jobage.trace_add("write", lambda *_: self._refresh_explore_days_lbl())
+            self._refresh_explore_days_lbl()
 
         self.log = tk.Text(self.run_tab, height=10, wrap=tk.WORD, state=tk.DISABLED)
         self.log.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)
@@ -320,6 +388,76 @@ class App(tk.Tk):
         self.presets: dict = {"roles": [], "locations": [], "defaults": {}}
         self.load_presets_into_ui()
 
+    def _make_scrollable(self, parent: ttk.Frame) -> tuple[tk.Canvas, ttk.Frame]:
+        """Canvas + inner frame with visible scrollbar and mouse-wheel scroll."""
+        # Pack scrollbar first so the canvas never steals its strip of width.
+        sb = ttk.Scrollbar(parent, orient=tk.VERTICAL)
+        sb.pack(side=tk.RIGHT, fill=tk.Y)
+        canvas = tk.Canvas(parent, highlightthickness=0, borderwidth=0)
+        canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        inner = ttk.Frame(canvas)
+        win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
+        canvas.configure(yscrollcommand=sb.set)
+        sb.configure(command=canvas.yview)
+
+        def _sync_scrollregion(_event=None) -> None:
+            canvas.configure(scrollregion=canvas.bbox("all") or (0, 0, 0, 0))
+
+        def _sync_width(event) -> None:
+            canvas.itemconfigure(win_id, width=max(1, int(event.width)))
+
+        inner.bind("<Configure>", _sync_scrollregion)
+        canvas.bind("<Configure>", _sync_width)
+
+        def _on_mousewheel(event) -> str:
+            # Windows / macOS: event.delta; Linux: Button-4/5 handled below
+            delta = int(getattr(event, "delta", 0) or 0)
+            if delta == 0:
+                return "break"
+            # On Windows delta is ±120 per notch; on macOS often small ±1
+            steps = -1 * delta if abs(delta) < 50 else int(-1 * (delta / 120))
+            canvas.yview_scroll(steps, "units")
+            return "break"
+
+        def _on_linux_up(_event) -> str:
+            canvas.yview_scroll(-3, "units")
+            return "break"
+
+        def _on_linux_down(_event) -> str:
+            canvas.yview_scroll(3, "units")
+            return "break"
+
+        def _bind_wheel(_event=None) -> None:
+            canvas.bind_all("<MouseWheel>", _on_mousewheel)
+            canvas.bind_all("<Button-4>", _on_linux_up)
+            canvas.bind_all("<Button-5>", _on_linux_down)
+
+        def _unbind_wheel(_event=None) -> None:
+            canvas.unbind_all("<MouseWheel>")
+            canvas.unbind_all("<Button-4>")
+            canvas.unbind_all("<Button-5>")
+
+        for w in (canvas, inner, parent):
+            w.bind("<Enter>", _bind_wheel)
+            w.bind("<Leave>", _unbind_wheel)
+
+        return canvas, inner
+
+    def open_other_portal(self, portal: str) -> None:
+        """Launch the other portal GUI in a separate process (keep this window)."""
+        script = Path(__file__).resolve()
+        try:
+            exe = sys.executable
+            if sys.platform == "win32":
+                pyw = Path(exe).with_name("pythonw.exe")
+                if pyw.is_file():
+                    exe = str(pyw)
+            subprocess.Popen([exe, str(script), "--portal", portal], cwd=str(ROOT))
+            if hasattr(self, "status"):
+                self.status.config(text=f"Abierta otra ventana: {PORTAL_LABELS.get(portal, portal)}")
+        except Exception as e:
+            messagebox.showerror("GUI", f"No pude abrir {portal}:\n{e}")
+
     def log_line(self, msg: str) -> None:
         def _():
             self.log.configure(state=tk.NORMAL)
@@ -330,22 +468,18 @@ class App(tk.Tk):
         self.after(0, _)
 
     def load_presets_into_ui(self) -> None:
-        if not PRESETS.exists():
-            messagebox.showwarning("Presets", f"No encuentro {PRESETS}")
+        path = self.presets_path
+        if not path.exists():
+            messagebox.showwarning("Presets", f"No encuentro {path}")
             return
-        self.presets = json.loads(PRESETS.read_text(encoding="utf-8-sig"))
+        self.presets = json.loads(path.read_text(encoding="utf-8-sig"))
         defaults = self.presets.get("defaults") or {}
         if defaults.get("jobage"):
             self.jobage.set(str(defaults["jobage"]))
-        if defaults.get("mode"):
+        if self.is_linkedin and defaults.get("mode"):
             self.mode.set(str(defaults["mode"]))
         if defaults.get("limit"):
             self.limit.set(str(defaults["limit"]))
-        srcs = defaults.get("sources") or {}
-        if "linkedin" in srcs:
-            self.src_linkedin.set(bool(srcs["linkedin"]))
-        if "arbetsformedlingen" in srcs:
-            self.src_af.set(bool(srcs["arbetsformedlingen"]))
         self._normalize_locations_schema()
         self._rebuild_roles_checklist()
         self._rebuild_locs_checklist()
@@ -368,8 +502,11 @@ class App(tk.Tk):
             label = f"[{tier}] {title}"
             ttk.Label(row, text=label).pack(side=tk.LEFT)
             if why:
-                ttk.Label(row, text=f" — {why[:70]}", foreground="#666").pack(side=tk.LEFT)
+                ttk.Label(row, text=f" — {why[:55]}", foreground="#666").pack(side=tk.LEFT)
         self._update_roles_count()
+        self.roles_canvas.update_idletasks()
+        self.roles_canvas.configure(scrollregion=self.roles_canvas.bbox("all") or (0, 0, 0, 0))
+        self.roles_canvas.yview_moveto(0)
 
     def _update_roles_count(self) -> None:
         n = sum(1 for v in self.role_vars.values() if v.get())
@@ -406,13 +543,14 @@ class App(tk.Tk):
             child.destroy()
         self.loc_vars = {}
         # Group by region for readability
-        by_region: dict[str, list] = {"EU": [], "US": [], "LA": [], "OTHER": []}
+        by_region: dict[str, list] = {"SE": [], "EU": [], "US": [], "LA": [], "OTHER": []}
         for loc in self.presets.get("locations") or []:
             region = str(loc.get("region") or "OTHER")
             if region not in by_region:
                 region = "OTHER"
             by_region[region].append(loc)
-        for region in ("EU", "US", "LA", "OTHER"):
+        region_order = ("SE",) if not self.is_linkedin else ("EU", "US", "LA", "OTHER")
+        for region in region_order:
             items = by_region.get(region) or []
             if not items:
                 continue
@@ -429,6 +567,9 @@ class App(tk.Tk):
                 tag = f"[{country}] " if country else ""
                 ttk.Label(row, text=f"{tag}{label}").pack(side=tk.LEFT)
         self._update_locs_count()
+        self.locs_canvas.update_idletasks()
+        self.locs_canvas.configure(scrollregion=self.locs_canvas.bbox("all") or (0, 0, 0, 0))
+        self.locs_canvas.yview_moveto(0)
 
     def _update_locs_count(self) -> None:
         n = sum(1 for v in self.loc_vars.values() if v.get())
@@ -467,21 +608,25 @@ class App(tk.Tk):
             lid = str(loc.get("id") or loc.get("label"))
             if lid in self.loc_vars:
                 loc["enabled"] = bool(self.loc_vars[lid].get())
-        self.presets["defaults"] = {
+        defaults: dict = {
             "jobage": int(self.jobage.get() or 14),
-            "mode": self.mode.get(),
             "limit": int(self.limit.get() or 8),
-            "sources": {
-                "linkedin": bool(self.src_linkedin.get()),
-                "arbetsformedlingen": bool(self.src_af.get()),
-            },
         }
+        if self.is_linkedin:
+            defaults["mode"] = self.mode.get()
+        self.presets["defaults"] = defaults
+        self.presets["portal"] = self.portal
 
     def save_presets(self) -> None:
         self._sync_enabled_from_ui()
-        PRESETS.write_text(json.dumps(self.presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.presets_path.write_text(
+            json.dumps(self.presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         self._update_roles_count()
-        messagebox.showinfo("Guardado", f"Lista guardada en:\n{PRESETS}\n\nNo se pierde al correr otra batería.")
+        messagebox.showinfo(
+            "Guardado",
+            f"Lista guardada en:\n{self.presets_path}\n\nNo se pierde al correr otra batería.",
+        )
 
     def add_custom_role(self) -> None:
         title = self.new_role_var.get().strip()
@@ -603,7 +748,7 @@ class App(tk.Tk):
             )
         nsel = len(self.tree.selection())
         self.status.config(
-            text=f"{len(self.filtered)} / {len(self.jobs)} jobs · seleccionados: {nsel} · Chrome: {'OK' if find_chrome() else 'no encontrado (usará navegador default)'}"
+            text=f"{len(self.filtered)} / {len(self.jobs)} jobs · seleccionados: {nsel} · {BROWSER_LABEL}: {'OK' if find_chrome() else 'no encontrado (usará navegador default)'}"
         )
 
     def sort_by(self, col: str) -> None:
@@ -646,34 +791,130 @@ class App(tk.Tk):
             open_urls_in_chrome([str(url)])
             self.status.config(text=f"Abierto: {job.get('title') or url}")
         except Exception as e:
-            messagebox.showerror("Chrome", str(e))
+            messagebox.showerror(BROWSER_LABEL, str(e))
 
     def open_linkedin_login(self) -> None:
         """Open LinkedIn login once — you sign in manually; we never store your password."""
-        if not chrome_running():
-            messagebox.showinfo(
-                "LinkedIn login",
-                "Se abrirá LinkedIn en Chrome.\n\n"
-                "1) Inicia sesión tú (Google o email)\n"
-                "2) Deja Chrome abierto\n"
-                "3) Vuelve aquí y abre los jobs\n\n"
-                "La app NO guarda ni escribe tu contraseña.",
-            )
+        messagebox.showinfo(
+            "LinkedIn login",
+            "Se abrirá LinkedIn en Chrome.\n\n"
+            "1) Inicia sesión tú (Google o email)\n"
+            "2) Deja Chrome abierto (misma ventana/perfil)\n"
+            "3) Vuelve aquí y usa «Abrir de a poco»\n\n"
+            "No abras 20 jobs de golpe: LinkedIn responde HTTP 429.\n"
+            "La app NO guarda ni escribe tu contraseña.",
+        )
         try:
-            open_urls_in_chrome(["https://www.linkedin.com/login"])
-            self.status.config(text="Abre LinkedIn → inicia sesión → deja Chrome abierto")
+            open_urls_in_chrome(["https://www.linkedin.com/login"], mode="paced", tab_delay_s=0)
+            self.status.config(text="Login LinkedIn → inicia sesión → deja Chrome abierto → abre de a poco")
         except Exception as e:
-            messagebox.showerror("Chrome", str(e))
+            messagebox.showerror(BROWSER_LABEL, str(e))
 
     def _warn_if_chrome_logged_out_hint(self) -> None:
         if not chrome_running():
             messagebox.showinfo(
                 "Chrome / LinkedIn",
                 "Chrome no estaba abierto.\n\n"
-                "Si ves el popup «Log ind», pulsa «1) Login LinkedIn», "
-                "entra una vez, deja Chrome abierto, y vuelve a abrir los jobs.\n\n"
-                "No automatizamos la contraseña (seguridad + reglas de LinkedIn).",
+                "Si ves login o HTTP 429: pulsa «1) Login LinkedIn», "
+                "entra una vez, deja Chrome abierto, y abre jobs de a poco "
+                "(ritmo paced, ~3s entre pestañas).\n\n"
+                "No automatizamos la contraseña.",
             )
+
+    def _ask_yes_no_from_worker(self, title: str, message: str) -> bool:
+        """Show askyesno on the UI thread and block the worker until answered."""
+        box: dict[str, bool] = {"ok": False}
+        done = threading.Event()
+
+        def ask() -> None:
+            box["ok"] = bool(messagebox.askyesno(title, message))
+            done.set()
+
+        self.after(0, ask)
+        done.wait()
+        return box["ok"]
+
+    def cancel_chrome_open(self) -> None:
+        self._chrome_cancel = True
+        self.status.config(text="Cancelando apertura…")
+
+    def _open_pace_settings(self) -> tuple[str, float]:
+        mode = (self.open_mode.get() or "paced").strip().lower()
+        try:
+            delay = float(self.tab_delay.get() or "3")
+        except ValueError:
+            delay = 3.0
+        if self.is_linkedin and mode == "dump":
+            # Hard steer away from the 429 pattern
+            mode = "paced"
+            self.open_mode.set("paced")
+        return mode, max(0.0, delay)
+
+    def _open_jobs_background(self, jobs: list[dict], was_running: bool) -> None:
+        """Open job URLs paced. Never reloads a tab (F5 triggers HTTP 429)."""
+        if getattr(self, "_chrome_busy", False):
+            messagebox.showinfo(BROWSER_LABEL, "Ya hay una apertura en curso. Usa «Parar apertura» o espera.")
+            return
+        clean = [j for j in jobs if str(j.get("url") or "").strip().startswith("http")]
+        if not clean:
+            messagebox.showwarning("Sin URL", "No hay links válidos.")
+            return
+        mode, delay = self._open_pace_settings()
+        if self.is_linkedin and len(clean) > 12 and mode != "paced":
+            ok = messagebox.askyesno(
+                "Muchos jobs",
+                f"Vas a abrir {len(clean)} jobs en modo «{mode}».\n"
+                "En LinkedIn eso suele terminar en HTTP 429.\n\n"
+                "¿Cambiar a paced (1 pestaña + espera) y continuar?",
+            )
+            if ok:
+                mode = "paced"
+                self.open_mode.set("paced")
+            else:
+                return
+        est = estimate_paced_seconds(len(clean), delay) if mode == "paced" else max(1, len(clean) // 3)
+        self._chrome_busy = True
+        self._chrome_cancel = False
+        label = "LinkedIn" if self.is_linkedin else "AF"
+        self.status.config(
+            text=f"Abriendo {len(clean)} {label} · modo={mode} · ~{est}s · puedes Parar"
+        )
+
+        def work() -> None:
+            try:
+
+                def prog(msg: str) -> None:
+                    self.after(0, lambda m=msg: self.status.config(text=m))
+
+                urls = [str(j["url"]) for j in clean]
+                n = open_urls_in_chrome(
+                    urls,
+                    mode=mode,
+                    tab_delay_s=delay,
+                    progress=prog,
+                    should_stop=lambda: self._chrome_cancel,
+                )
+                status = f"Listo: {len(urls)} URLs {label} · modo={mode} · pasos={n}"
+
+                def done() -> None:
+                    self._chrome_busy = False
+                    self._chrome_cancel = False
+                    self.status.config(text=status)
+                    if self.is_linkedin and not was_running:
+                        self._warn_if_chrome_logged_out_hint()
+
+                self.after(0, done)
+            except Exception as e:
+                err = str(e)
+
+                def fail() -> None:
+                    self._chrome_busy = False
+                    self._chrome_cancel = False
+                    messagebox.showerror(BROWSER_LABEL, err)
+
+                self.after(0, fail)
+
+        threading.Thread(target=work, daemon=True).start()
 
     def open_selected_urls(self) -> None:
         jobs = self._selected_jobs()
@@ -684,42 +925,48 @@ class App(tk.Tk):
                 "o haz un clic en la columna «Link» de una fila.",
             )
             return
-        urls = [str(j.get("url") or "") for j in jobs]
-        urls = [u for u in urls if u.startswith("http")]
-        if not urls:
+        clean = [j for j in jobs if str(j.get("url") or "").strip().startswith("http")]
+        if not clean:
             messagebox.showwarning("Sin URL", "Las filas seleccionadas no tienen link.")
             return
         was_running = chrome_running()
-        try:
-            open_urls_in_chrome(urls)
-            self.status.config(text=f"Abiertos en Chrome: {len(urls)} tabs")
-            if not was_running:
-                self._warn_if_chrome_logged_out_hint()
-        except Exception as e:
-            messagebox.showerror("Chrome", str(e))
+        if self.is_linkedin and not was_running and len(clean) > 1:
+            messagebox.showinfo(
+                "Antes de abrir varios",
+                "Chrome no está abierto.\n\n"
+                "Mejor: «1) Login LinkedIn» → inicia sesión → "
+                "deja Chrome abierto → luego «Abrir de a poco».",
+            )
+        if len(clean) == 1:
+            try:
+                open_urls_in_chrome([str(clean[0]["url"])], mode="paced", tab_delay_s=0)
+                self.status.config(text=f"{BROWSER_LABEL}: 1 tab")
+                if not was_running:
+                    self._warn_if_chrome_logged_out_hint()
+            except Exception as e:
+                messagebox.showerror(BROWSER_LABEL, str(e))
+            return
+        self._open_jobs_background(clean, was_running)
 
     def open_all_filtered_urls(self) -> None:
-        urls = [str(j.get("url") or "") for j in self.filtered if str(j.get("url") or "").startswith("http")]
-        if not urls:
+        jobs = [j for j in self.filtered if str(j.get("url") or "").startswith("http")]
+        if not jobs:
             messagebox.showinfo("Vacío", "No hay links en la vista filtrada.")
             return
-        if len(urls) > 25:
-            ok = messagebox.askyesno(
-                "¿Abrir muchos tabs?",
-                f"Vas a abrir {len(urls)} pestañas en Chrome.\n"
-                "Puede ir lento. ¿Continuar?\n\n"
-                "Tip: filtra antes (ciudad / query / texto) para abrir menos.",
-            )
-            if not ok:
-                return
-        was_running = chrome_running()
-        try:
-            open_urls_in_chrome(urls)
-            self.status.config(text=f"Abiertos en Chrome: {len(urls)} tabs (filtrados)")
-            if not was_running:
-                self._warn_if_chrome_logged_out_hint()
-        except Exception as e:
-            messagebox.showerror("Chrome", str(e))
+        n = len(jobs)
+        mode, delay = self._open_pace_settings()
+        est = estimate_paced_seconds(n, delay) if mode == "paced" else n
+        where = "LinkedIn" if self.is_linkedin else "Platsbanken"
+        ok = messagebox.askyesno(
+            "Abrir todas",
+            f"Se abren {n} anuncios de {where}.\n"
+            f"Modo: {mode} · ~{est}s (puedes Parar).\n\n"
+            f"{'LinkedIn: no uses dump; si ves 429, sube el delay a 4–5s.' if self.is_linkedin else ''}\n"
+            f"¿Continuar?",
+        )
+        if not ok:
+            return
+        self._open_jobs_background(jobs, chrome_running())
 
     def copy_selected_urls(self) -> None:
         jobs = self._selected_jobs()
@@ -731,56 +978,23 @@ class App(tk.Tk):
         self.clipboard_append("\n".join(urls))
         self.status.config(text=f"Copiados {len(urls)} links al portapapeles")
 
-    def export_html(self) -> None:
-        rows_src = self.filtered or self.jobs
-        if not rows_src:
-            messagebox.showinfo("Vacío", "No hay jobs para exportar.")
+    def open_checklist_html(self) -> None:
+        """Fast path: local checklist — click opens job and removes row (no mass tab load)."""
+        selected = self._selected_jobs()
+        rows_src = selected or self.filtered or self.jobs
+        jobs = [j for j in rows_src if str(j.get("url") or "").startswith("http")]
+        if not jobs:
+            messagebox.showinfo("Vacío", "No hay jobs con URL (selección / filtro / lista).")
             return
-        path = filedialog.asksaveasfilename(
-            defaultextension=".html",
-            initialdir=str(RUNS),
-            initialfile=f"jobs_links_{datetime.now():%Y%m%d_%H%M}.html",
-            filetypes=[("HTML", "*.html")],
+        path = write_checklist(
+            jobs,
+            RUNS,
+            title=f"{self.portal_label} checklist",
+            prefix=f"checklist_{self.portal}",
         )
-        if not path:
-            return
-        parts = []
-        for j in rows_src:
-            title = str(j.get("title") or "").replace("<", "&lt;")
-            company = str(j.get("company") or "").replace("<", "&lt;")
-            loc = str(j.get("location") or "").replace("<", "&lt;")
-            url = str(j.get("url") or "")
-            date = str(j.get("date") or "")
-            q = str(j.get("query") or "").replace("<", "&lt;")
-            link = f'<a href="{url}" target="_blank" rel="noopener">{url}</a>' if url else "(sin url)"
-            parts.append(
-                f"<tr><td>{date}</td><td>{title}</td><td>{company}</td><td>{loc}</td><td>{q}</td><td>{link}</td></tr>"
-            )
-        html = f"""<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>LinkedIn jobs</title>
-<style>
-body{{font-family:Segoe UI,Arial,sans-serif;margin:24px;background:#111;color:#eee}}
-input{{width:100%;max-width:480px;padding:8px;margin-bottom:12px}}
-table{{border-collapse:collapse;width:100%;font-size:13px}}
-th,td{{border-bottom:1px solid #333;padding:8px;text-align:left;vertical-align:top}}
-th{{position:sticky;top:0;background:#1a1a1a}}
-a{{color:#6cb6ff;word-break:break-all}}
-</style></head><body>
-<h1>LinkedIn jobs</h1>
-<p>{len(rows_src)} ofertas — clic en el link</p>
-<input id="f" placeholder="Filtrar..." oninput="filter()">
-<table><thead><tr><th>Fecha</th><th>Titulo</th><th>Empresa</th><th>Ubicacion</th><th>Query</th><th>Link</th></tr></thead>
-<tbody id="tb">{"".join(parts)}</tbody></table>
-<script>
-function filter(){{
-  const q=document.getElementById('f').value.toLowerCase();
-  for (const tr of document.querySelectorAll('#tb tr')) {{
-    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
-  }}
-}}
-</script></body></html>"""
-        Path(path).write_text(html, encoding="utf-8")
-        webbrowser.open(Path(path).as_uri())
+        used_chrome = open_file_in_chrome(path, new_window=True)
+        where = "Chrome" if used_chrome else "navegador default"
+        self.status.config(text=f"Checklist en {where}: {len(jobs)} jobs → {path.name}")
 
     def export_csv(self) -> None:
         if not self.filtered:
@@ -805,24 +1019,193 @@ function filter(){{
         Path(path).write_text("\n".join(lines), encoding="utf-8-sig")
         messagebox.showinfo("OK", f"Guardado:\n{path}")
 
-    def start_battery(self) -> None:
-        sources: list[str] = []
-        if self.src_linkedin.get():
-            sources.append("linkedin")
-        if self.src_af.get():
-            sources.append("arbetsformedlingen")
-        if not sources:
-            messagebox.showwarning("Fuentes", "Marca al menos una fuente: LinkedIn y/o Arbetsförmedlingen.")
+    def _refresh_explore_days_lbl(self) -> None:
+        if not hasattr(self, "explore_days_lbl"):
             return
-        if "linkedin" in sources and not CLI_LINKEDIN.exists():
-            messagebox.showerror("Falta CLI", f"No encuentro:\n{CLI_LINKEDIN}")
+        days = self.jobage.get() or "?"
+        self.explore_days_lbl.config(text=f"Últimos {days} días (campo Días ↑)")
+
+    def start_af_explore(self) -> None:
+        """Category explore (Data/IT + maskinteknik) → checklist HTML in Chrome."""
+        if self.is_linkedin:
             return
-        if "arbetsformedlingen" in sources and not CLI_AF.exists():
+        if not CLI_AF.exists():
             messagebox.showerror("Falta CLI", f"No encuentro:\n{CLI_AF}")
+            return
+        presets = [k for k, v in self.explore_vars.items() if v.get()]
+        if not presets:
+            messagebox.showwarning("Vacío", "Marca al menos una categoría Platsbanken.")
+            return
+        locs = self.selected_location_labels()
+        if not locs:
+            locs = ["Göteborg"]
+            self.log_line("Sin ciudad marcada → uso Göteborg")
+        try:
+            jobage = int(self.jobage.get())
+            limit = int(self.explore_limit.get() or "150")
+        except ValueError:
+            messagebox.showerror("Error", "Días / máx. anuncios deben ser números.")
+            return
+        if jobage <= 0:
+            messagebox.showerror("Días", "Elige Días = 1, 3, 7, 14 o 30 (arriba).")
+            return
+        limit = max(10, min(limit, 400))
+        if hasattr(self, "explore_btn"):
+            self.explore_btn.configure(state=tk.DISABLED)
+        self.run_btn.configure(state=tk.DISABLED)
+        self.log.configure(state=tk.NORMAL)
+        self.log.delete("1.0", tk.END)
+        self.log.configure(state=tk.DISABLED)
+        self.log_line(
+            f"Explorar AF: presets={','.join(presets)} · locs={locs} · max={limit} · últimos {jobage} días"
+        )
+        threading.Thread(
+            target=self._run_af_explore,
+            args=(presets, locs, jobage, limit),
+            daemon=True,
+        ).start()
+
+    def _run_af_explore(
+        self,
+        presets: list[str],
+        locs: list[str],
+        jobage: int,
+        limit: int,
+    ) -> None:
+        env = os.environ.copy()
+        extras = [
+            str(Path.home() / ".bun" / "bin"),
+            str(Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Bun"),
+        ]
+        for extra in extras:
+            if extra and Path(extra).exists() and extra not in env.get("PATH", ""):
+                env["PATH"] = extra + os.pathsep + env.get("PATH", "")
+        bun = "bun"
+        seen: dict[str, dict] = {}
+        per_loc = max(20, limit // max(1, len(locs)))
+        try:
+            for loc in locs:
+                self.log_line(f"→ {loc} · {','.join(presets)}")
+                cmd = [
+                    bun,
+                    "run",
+                    str(CLI_AF),
+                    "search",
+                    "--occupation-preset",
+                    ",".join(presets),
+                    "-l",
+                    loc,
+                    "--jobage",
+                    str(jobage),
+                    "--limit",
+                    str(per_loc),
+                    "--no-strict-headline",
+                    "--format",
+                    "json",
+                ]
+                try:
+                    proc = subprocess.run(
+                        cmd,
+                        cwd=str(ROOT),
+                        env=env,
+                        timeout=180,
+                        **_hidden_run_kwargs(),
+                    )
+                except FileNotFoundError:
+                    self.log_line("ERROR: bun no está en PATH.")
+                    self.after(0, self._af_explore_unlock)
+                    return
+                except subprocess.TimeoutExpired:
+                    self.log_line(f"   timeout {loc}")
+                    continue
+                if proc.returncode != 0:
+                    self.log_line(f"   error: {(proc.stderr or proc.stdout)[:240]}")
+                    continue
+                try:
+                    payload = json.loads(proc.stdout or "{}")
+                    rows = payload.get("results") or []
+                except json.JSONDecodeError:
+                    self.log_line("   JSON parse fail")
+                    continue
+                added = 0
+                for r in rows:
+                    jid = str(r.get("id") or "")
+                    if not jid or jid in seen:
+                        continue
+                    seen[jid] = {
+                        "id": f"arbetsformedlingen:{jid}",
+                        "title": r.get("title"),
+                        "company": r.get("company"),
+                        "location": r.get("location"),
+                        "date": r.get("date"),
+                        "url": r.get("url"),
+                        "query": r.get("query") or ",".join(presets),
+                        "searchLocation": loc,
+                        "source": "arbetsformedlingen",
+                        "occupation": r.get("occupation") or "",
+                        "workplace": "platsbanken",
+                    }
+                    added += 1
+                    if len(seen) >= limit:
+                        break
+                self.log_line(f"   +{added} (unique total {len(seen)})")
+                if len(seen) >= limit:
+                    break
+        except Exception as e:
+            self.log_line(f"FATAL: {e}")
+            self.after(0, self._af_explore_unlock)
+            return
+
+        jobs = list(seen.values())
+        AF_RUNS.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M")
+        out_unique = AF_RUNS / f"explore_{stamp}_unique.json"
+        out_unique.write_text(json.dumps(jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+        self.log_line(f"DONE unique={len(jobs)} → {out_unique.name}")
+
+        def finish() -> None:
+            self._af_explore_unlock()
+            self.jobs = jobs
+            self.current_file = out_unique
+            self.file_label.config(text=str(out_unique))
+            self.apply_filter()
+            if not jobs:
+                messagebox.showinfo("Explorar", "0 anuncios. Prueba más días o otra ciudad.")
+                return
+            path = write_checklist(
+                jobs,
+                AF_RUNS,
+                title="AF explore Data/IT + maskinteknik",
+                prefix="checklist_af_explore",
+            )
+            open_file_in_chrome(path, new_window=True)
+            self.status.config(text=f"Explore: {len(jobs)} → checklist Chrome · {path.name}")
+            messagebox.showinfo(
+                "Lista HTML lista",
+                f"{len(jobs)} anuncios en Chrome.\n\n"
+                "1) ✕ = descartar sin abrir\n"
+                "2) Abrir 10/20 o vuelve al GUI → Abrir TODOS (dump)\n"
+                "3) El progreso se recuerda si reabres la misma lista",
+            )
+
+        self.after(0, finish)
+
+    def _af_explore_unlock(self) -> None:
+        self.run_btn.configure(state=tk.NORMAL)
+        if hasattr(self, "explore_btn"):
+            self.explore_btn.configure(state=tk.NORMAL)
+
+    def start_battery(self) -> None:
+        sources = [self.portal]
+        cli = CLI_LINKEDIN if self.is_linkedin else CLI_AF
+        if not cli.exists():
+            messagebox.showerror("Falta CLI", f"No encuentro:\n{cli}")
             return
         # Persist selection BEFORE running so a new call never "loses" the list
         self._sync_enabled_from_ui()
-        PRESETS.write_text(json.dumps(self.presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.presets_path.write_text(
+            json.dumps(self.presets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         queries = self.selected_query_titles()
         locs = self.selected_location_labels()
         if not queries or not locs:
@@ -834,14 +1217,18 @@ function filter(){{
         except ValueError:
             messagebox.showerror("Error", "Días y límite deben ser números.")
             return
-        mode = self.mode.get()
-        n_calls = len(queries) * len(locs) * len(sources)
-        if n_calls > 80:
+        mode = self.mode.get() if self.is_linkedin else "onsite"
+        n_calls = len(queries) * len(locs)
+        warn_at = 60 if self.is_linkedin else 120
+        if n_calls > warn_at:
+            tip = (
+                "LinkedIn puede limitar (429). ¿Continuar?"
+                if self.is_linkedin
+                else "AF aguanta más, pero tardará. ¿Continuar?"
+            )
             ok = messagebox.askyesno(
                 "Batería grande",
-                f"{len(queries)} roles × {len(locs)} ciudades × {len(sources)} fuentes = {n_calls} búsquedas.\n"
-                "Puede tardar / LinkedIn puede limitar. ¿Continuar?\n\n"
-                "Tip: usa solo Arbetsförmedlingen + ciudades SE, o menos roles.",
+                f"{len(queries)} roles × {len(locs)} ciudades = {n_calls} búsquedas.\n{tip}",
             )
             if not ok:
                 return
@@ -849,8 +1236,8 @@ function filter(){{
         self.log.configure(state=tk.NORMAL)
         self.log.delete("1.0", tk.END)
         self.log.configure(state=tk.DISABLED)
-        self.log_line(f"Saved presets → {PRESETS.name}")
-        self.log_line(f"Fuente(s): {', '.join(sources)} · {n_calls} searches…")
+        self.log_line(f"Saved presets → {self.presets_path.name}")
+        self.log_line(f"Fuente: {self.portal_label} · {n_calls} searches…")
         threading.Thread(
             target=self._run_battery,
             args=(queries, locs, jobage, mode, limit, sources),
@@ -998,8 +1385,64 @@ function filter(){{
         self.after(0, finish)
 
 
-def main() -> None:
-    app = App()
+def _choose_portal_dialog() -> str | None:
+    """Simple chooser when launched without --portal."""
+    root = tk.Tk()
+    root.title("Job Battery — elegir portal")
+    root.geometry("480x240")
+    root.resizable(False, False)
+    choice: dict[str, str | None] = {"portal": None}
+    ttk.Label(root, text="¿Qué GUI quieres abrir?", font=("Segoe UI", 12)).pack(pady=(20, 8))
+    ttk.Label(
+        root,
+        text="LinkedIn / AF = batería por roles · Target = empresas remotas EU",
+        foreground="#555",
+    ).pack()
+    row = ttk.Frame(root)
+    row.pack(pady=16)
+
+    def pick(portal: str) -> None:
+        choice["portal"] = portal
+        root.destroy()
+
+    def pick_target() -> None:
+        # Launch sibling Target Company GUI and close chooser.
+        script = Path(__file__).resolve().parent / "target_company_gui.py"
+        exe = sys.executable
+        if sys.platform == "win32":
+            pyw = Path(exe).with_name("pythonw.exe")
+            if pyw.is_file():
+                exe = str(pyw)
+        subprocess.Popen([exe, str(script)], cwd=str(ROOT))
+        choice["portal"] = "__target__"
+        root.destroy()
+
+    ttk.Button(row, text="LinkedIn", width=14, command=lambda: pick(PORTAL_LINKEDIN)).pack(
+        side=tk.LEFT, padx=6
+    )
+    ttk.Button(row, text="Arbetsförmedlingen", width=18, command=lambda: pick(PORTAL_AF)).pack(
+        side=tk.LEFT, padx=6
+    )
+    ttk.Button(row, text="Target Companies", width=16, command=pick_target).pack(side=tk.LEFT, padx=6)
+    root.mainloop()
+    return choice["portal"]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Job Battery GUI (one window per portal)")
+    parser.add_argument(
+        "--portal",
+        choices=[PORTAL_LINKEDIN, PORTAL_AF],
+        default=None,
+        help="linkedin | arbetsformedlingen (opens chooser if omitted)",
+    )
+    args = parser.parse_args(argv)
+    portal = args.portal
+    if not portal:
+        portal = _choose_portal_dialog()
+        if not portal or portal == "__target__":
+            return
+    app = App(portal=portal)
     app.mainloop()
 
 

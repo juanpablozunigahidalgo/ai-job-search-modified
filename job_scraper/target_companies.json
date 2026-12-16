@@ -1,0 +1,2562 @@
+{
+  "version": 1,
+  "notes": "Company-first target list for Juan Pablo Zúñiga (Gothenburg). Focus: remote/hybrid EU-UK-EMEA, AI/cloud architecture, fintech/data. LinkedIn guest search uses company name + role keywords; keep batch size low.",
+  "defaults": {
+    "jobage": 14,
+    "limit": 8,
+    "mode": "remote",
+    "location": "European Economic Area",
+    "delay_ms": 1200,
+    "search_mode": "company_only"
+  },
+  "role_keywords": [
+    "AI Solutions Architect",
+    "Generative AI Solutions Architect",
+    "Applied AI Engineer",
+    "AI Engineer",
+    "LLM Engineer",
+    "Agentic AI",
+    "Forward Deployed Engineer",
+    "Staff AI Engineer",
+    "AI Platform Engineer",
+    "LLMOps",
+    "MLOps Engineer",
+    "Cloud AI Architect",
+    "Solutions Architect",
+    "Data & AI Architect",
+    "Machine Learning Engineer",
+    "Software Engineer AI"
+  ],
+  "locations": [
+    {
+      "id": "eea",
+      "label": "European Economic Area",
+      "enabled": true
+    },
+    {
+      "id": "sweden",
+      "label": "Sweden",
+      "enabled": true
+    },
+    {
+      "id": "stockholm",
+      "label": "Stockholm, Sweden",
+      "enabled": false
+    },
+    {
+      "id": "gothenburg",
+      "label": "Gothenburg, Sweden",
+      "enabled": false
+    },
+    {
+      "id": "uk",
+      "label": "United Kingdom",
+      "enabled": true
+    },
+    {
+      "id": "london",
+      "label": "London, United Kingdom",
+      "enabled": false
+    },
+    {
+      "id": "germany",
+      "label": "Germany",
+      "enabled": false
+    },
+    {
+      "id": "berlin",
+      "label": "Berlin, Germany",
+      "enabled": false
+    },
+    {
+      "id": "netherlands",
+      "label": "Netherlands",
+      "enabled": false
+    },
+    {
+      "id": "spain",
+      "label": "Spain",
+      "enabled": false
+    },
+    {
+      "id": "remote",
+      "label": "Remote",
+      "enabled": true
+    }
+  ],
+  "companies": [
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Voice GenAI; strong UK/EU hiring",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://elevenlabs.io/careers",
+      "enabled": true
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Workflow + AI agents; remote-first Europe",
+      "roles": [
+        "AI Engineer",
+        "Agentic AI",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://n8n.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "European foundation models",
+      "roles": [
+        "AI Engineer",
+        "LLM Engineer",
+        "Applied AI Engineer",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://mistral.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Enterprise LLMs; UK/EU presence",
+      "roles": [
+        "Applied AI Engineer",
+        "Solutions Architect",
+        "Forward Deployed Engineer",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://cohere.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Open ML ecosystem; remote culture",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "LLM Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://huggingface.co/jobs",
+      "enabled": true
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Data+AI platform; SA roles in EMEA",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer",
+        "Generative AI Solutions Architect"
+      ],
+      "careers": "https://www.databricks.com/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "scale-ai",
+      "name": "Scale AI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI data/eval infrastructure",
+      "roles": [
+        "Applied AI Engineer",
+        "AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://scale.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "harvey",
+      "name": "Harvey",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "GenAI for legal/finance workflows",
+      "roles": [
+        "Applied AI Engineer",
+        "Forward Deployed Engineer",
+        "AI Solutions Architect",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://www.harvey.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "synthesia",
+      "name": "Synthesia",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI video; UK base + EU hiring",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.synthesia.io/careers",
+      "enabled": true
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "European language models",
+      "roles": [
+        "AI Engineer",
+        "LLM Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://jobs.deepl.com/",
+      "enabled": true
+    },
+    {
+      "id": "aleph-alpha",
+      "name": "Aleph Alpha",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Sovereign EU enterprise AI",
+      "roles": [
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://aleph-alpha.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "wandb",
+      "name": "Weights & Biases",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "MLOps/LLMOps tooling",
+      "roles": [
+        "MLOps Engineer",
+        "LLMOps",
+        "AI Platform Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://wandb.ai/site/careers",
+      "enabled": true
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Vector DB for RAG/agents",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.pinecone.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "EU vector search; distributed team",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://qdrant.tech/careers/",
+      "enabled": true
+    },
+    {
+      "id": "weaviate",
+      "name": "Weaviate",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Open-source vector DB; remote-first",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Developer Advocate"
+      ],
+      "careers": "https://weaviate.io/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Agent orchestration stack",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect",
+        "Agentic AI"
+      ],
+      "careers": "https://www.langchain.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "anyscale",
+      "name": "Anyscale",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Ray / distributed AI compute",
+      "roles": [
+        "Solutions Architect",
+        "AI Platform Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.anyscale.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "dataiku",
+      "name": "Dataiku",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Enterprise AI/analytics; EU/UK",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer"
+      ],
+      "careers": "https://www.dataiku.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "toloka",
+      "name": "Toloka",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI data/eval; EU/UK roles",
+      "roles": [
+        "Applied AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://toloka.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "stability",
+      "name": "Stability AI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Generative models; UK/EU talent",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://stability.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Claude / Claude Code alignment; selective EU",
+      "roles": [
+        "Applied AI Engineer",
+        "Forward Deployed Engineer",
+        "Solutions Architect",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://www.anthropic.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Selective EU hubs; high bar",
+      "roles": [
+        "Solutions Architect",
+        "Forward Deployed Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://openai.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI search product engineering",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://www.perplexity.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "sector": "genai",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Nordic AI product; agentic builders",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://lovable.dev/careers",
+      "enabled": true
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Payments infrastructure; remote eng EU/UK",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Staff AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://stripe.com/jobs",
+      "enabled": true
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Cross-border finance; strong EU/UK",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://wise.jobs/",
+      "enabled": true
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Digital bank; AI/automation hiring",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://www.revolut.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "monzo",
+      "name": "Monzo",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "UK digital bank; AI automation",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://monzo.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "starling",
+      "name": "Starling Bank",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "UK digital banking platform",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.starlingbank.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "klarna",
+      "name": "Klarna",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Swedish fintech; AI-heavy product",
+      "roles": [
+        "AI Engineer",
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.klarna.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "adyen",
+      "name": "Adyen",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Global payments; EU engineering",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://careers.adyen.com/",
+      "enabled": true
+    },
+    {
+      "id": "mollie",
+      "name": "Mollie",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "European payments for SMBs",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://jobs.mollie.com/",
+      "enabled": true
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout.com",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Payments from UK/Europe",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.checkout.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "gocardless",
+      "name": "GoCardless",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Bank payments / open banking",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://gocardless.com/about/careers/",
+      "enabled": true
+    },
+    {
+      "id": "n26",
+      "name": "N26",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "EU mobile bank",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Data & AI Architect"
+      ],
+      "careers": "https://n26.com/en-eu/careers",
+      "enabled": true
+    },
+    {
+      "id": "qonto",
+      "name": "Qonto",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "B2B finance OS Europe",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://qonto.com/en/careers",
+      "enabled": true
+    },
+    {
+      "id": "pleo",
+      "name": "Pleo",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Nordic spend management; remote DNA",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.pleo.io/en/careers",
+      "enabled": true
+    },
+    {
+      "id": "payhawk",
+      "name": "Payhawk",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Corporate cards + spend EU",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://payhawk.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "spendesk",
+      "name": "Spendesk",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "B2B spend control Europe",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.spendesk.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "agicap",
+      "name": "Agicap",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Treasury/cashflow + AI; finance domain fit",
+      "roles": [
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://agicap.com/en/careers/",
+      "enabled": true
+    },
+    {
+      "id": "codat",
+      "name": "Codat",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Financial data APIs; AI roles UK",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://www.codat.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "truelayer",
+      "name": "TrueLayer",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Open banking infrastructure",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://truelayer.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "tink",
+      "name": "Tink",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Open banking (Visa); Sweden/EU",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://tink.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "plaid",
+      "name": "Plaid",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Financial connectivity; UK/EU teams",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Forward Deployed Engineer"
+      ],
+      "careers": "https://plaid.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "affirm",
+      "name": "Affirm",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Consumer finance; remote UK/EU pockets",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.affirm.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "block",
+      "name": "Block",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Square/Cash App; distributed eng",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://block.xyz/careers",
+      "enabled": true
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "100% remote crypto/finance",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "MLOps Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.kraken.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "dune",
+      "name": "Dune",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "On-chain analytics; remote EU",
+      "roles": [
+        "AI Engineer",
+        "Data & AI Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://dune.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "bunch",
+      "name": "bunch",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Private markets infrastructure EU",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.bunch.capital/careers",
+      "enabled": true
+    },
+    {
+      "id": "trade-republic",
+      "name": "Trade Republic",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "EU brokerage scale-up",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://traderepublic.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "trustly",
+      "name": "Trustly",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Swedish A2A payments",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.trustly.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "sumup",
+      "name": "SumUp",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "SMB payments; EU footprint",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.sumup.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "modulr",
+      "name": "Modulr",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Embedded payments UK/EU",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.modulrfinance.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Pioneer all-remote DevSecOps",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://about.gitlab.com/jobs/",
+      "enabled": true
+    },
+    {
+      "id": "canonical",
+      "name": "Canonical",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Ubuntu; historically remote",
+      "roles": [
+        "Solutions Architect",
+        "Cloud AI Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://canonical.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana Labs",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Observability; remote-first EMEA",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://grafana.com/about/careers/",
+      "enabled": true
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Cloud monitoring + AI; EU/UK",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://careers.datadoghq.com/",
+      "enabled": true
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Edge + AI; distributed EMEA",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.cloudflare.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Modern DB + vector search",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.mongodb.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "elastic",
+      "name": "Elastic",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Search/obs/security; distributed",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://www.elastic.co/careers/",
+      "enabled": true
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "In-memory + AI cache patterns",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://redis.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Open backend; 100% remote",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://supabase.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "confluent",
+      "name": "Confluent",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Kafka streaming; SA roles EU/UK",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://www.confluent.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Data cloud + AI; SA path",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Generative AI Solutions Architect"
+      ],
+      "careers": "https://careers.snowflake.com/",
+      "enabled": true
+    },
+    {
+      "id": "dbt",
+      "name": "dbt Labs",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Analytics engineering; remote culture",
+      "roles": [
+        "Solutions Architect",
+        "Data & AI Architect",
+        "AI Engineer"
+      ],
+      "careers": "https://www.getdbt.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "fivetran",
+      "name": "Fivetran",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Automated data integration EMEA",
+      "roles": [
+        "Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://www.fivetran.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Open-source data movement",
+      "roles": [
+        "Solutions Architect",
+        "Software Engineer AI",
+        "AI Engineer"
+      ],
+      "careers": "https://airbyte.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Analytics DB; distributed team",
+      "roles": [
+        "Solutions Architect",
+        "Software Engineer AI",
+        "AI Engineer"
+      ],
+      "careers": "https://clickhouse.com/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "cockroach",
+      "name": "Cockroach Labs",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Distributed SQL",
+      "roles": [
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.cockroachlabs.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "hashicorp",
+      "name": "HashiCorp",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Infra automation; remote-first DNA",
+      "roles": [
+        "Solutions Architect",
+        "Cloud AI Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.hashicorp.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Containers; EU remote pockets",
+      "roles": [
+        "Solutions Architect",
+        "Software Engineer AI",
+        "AI Platform Engineer"
+      ],
+      "careers": "https://www.docker.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "DevSec; strong UK/EMEA",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://snyk.io/careers/",
+      "enabled": true
+    },
+    {
+      "id": "sentinelone",
+      "name": "SentinelOne",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI cybersecurity",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.sentinelone.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Cloud security + AI; EMEA",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "AI Solutions Architect"
+      ],
+      "careers": "https://www.crowdstrike.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Identity; flexible work",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.okta.com/company/careers/",
+      "enabled": true
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Frontend/AI app infra",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect",
+        "AI Platform Engineer"
+      ],
+      "careers": "https://vercel.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "sector": "cloud",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Modern web deploy; distributed",
+      "roles": [
+        "Software Engineer AI",
+        "Solutions Architect",
+        "AI Engineer"
+      ],
+      "careers": "https://www.netlify.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "cast-ai",
+      "name": "CAST AI",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "K8s/cloud cost AI; EU relevance",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Cloud AI Architect",
+        "MLOps Engineer"
+      ],
+      "careers": "https://cast.ai/careers/",
+      "enabled": true
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Team Anywhere in many EU/UK countries",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.atlassian.com/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "CRM + AI; remote EU/UK pockets",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.hubspot.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Comms cloud + AI",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.twilio.com/en-us/company/jobs",
+      "enabled": true
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Digital by Design; AI commerce",
+      "roles": [
+        "AI Engineer",
+        "Staff AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.shopify.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Sweden HQ; AI recommendations",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://www.lifeatspotify.com/",
+      "enabled": true
+    },
+    {
+      "id": "automattic",
+      "name": "Automattic",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "100% distributed WordPress",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://automattic.com/work-with-us/",
+      "enabled": true
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Automation + AI agents; 100% remote",
+      "roles": [
+        "AI Engineer",
+        "Agentic AI",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://zapier.com/jobs",
+      "enabled": true
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "EU automation platform",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI",
+        "Agentic AI"
+      ],
+      "careers": "https://www.make.com/en/careers",
+      "enabled": true
+    },
+    {
+      "id": "miro",
+      "name": "Miro",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Collab + AI; EU hubs",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://miro.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Workspace AI; EU/UK expansion",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Staff AI Engineer"
+      ],
+      "careers": "https://www.notion.so/careers",
+      "enabled": true
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Dev tools; remote culture",
+      "roles": [
+        "Software Engineer AI",
+        "AI Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://linear.app/careers",
+      "enabled": true
+    },
+    {
+      "id": "ashby",
+      "name": "Ashby",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Recruiting analytics; 100% remote",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.ashbyhq.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "deel",
+      "name": "Deel",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Global payroll; 100% remote",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.deel.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "remote-com",
+      "name": "Remote",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "remote-first",
+      "why": "Global HR infra; 100% remote",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://remote.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "oyster",
+      "name": "Oyster HR",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Distributed employment; EU remote-first",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.oysterhr.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "personio",
+      "name": "Personio",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "European HR software leader",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.personio.com/about-personio/careers/",
+      "enabled": true
+    },
+    {
+      "id": "celonis",
+      "name": "Celonis",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Process mining + AI; EU tech giant",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.celonis.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "camunda",
+      "name": "Camunda",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Process orchestration; DE + remote EU",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://camunda.com/career/",
+      "enabled": true
+    },
+    {
+      "id": "contentful",
+      "name": "Contentful",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Headless CMS; Europe presence",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.contentful.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "storyblok",
+      "name": "Storyblok",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "CMS; fully remote Europe",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.storyblok.com/jobs",
+      "enabled": true
+    },
+    {
+      "id": "neko-health",
+      "name": "Neko Health",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Swedish preventive health tech",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.nekohealth.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "kry",
+      "name": "Kry",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Digital health EU/UK (Livi)",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.kry.se/jobba-hos-oss/",
+      "enabled": true
+    },
+    {
+      "id": "doctolib",
+      "name": "Doctolib",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Health platform + AI investment",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://careers.doctolib.com/",
+      "enabled": true
+    },
+    {
+      "id": "voi",
+      "name": "Voi Technology",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Micromobility + data; Europe",
+      "roles": [
+        "AI Engineer",
+        "Data & AI Architect",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.voi.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "polestar",
+      "name": "Polestar",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "EV software; Sweden/UK — industrial AI fit",
+      "roles": [
+        "AI Engineer",
+        "Cloud AI Architect",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.polestar.com/career/",
+      "enabled": true
+    },
+    {
+      "id": "mapbox",
+      "name": "Mapbox",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Spatial AI / maps; UK/EU",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.mapbox.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "palantir",
+      "name": "Palantir",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "FDE + data platforms for industry/finance",
+      "roles": [
+        "Forward Deployed Engineer",
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.palantir.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "thoughtworks",
+      "name": "Thoughtworks",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Engineering + AI consulting UK/EU",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.thoughtworks.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "equal-experts",
+      "name": "Equal Experts",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Senior eng/data consultant network",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://www.equalexperts.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "xebia",
+      "name": "Xebia",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI/data/cloud consultancy Europe",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://xebia.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "einride",
+      "name": "Einride",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Swedish autonomous freight; industrial AI",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer",
+        "Cloud AI Architect"
+      ],
+      "careers": "https://www.einride.tech/careers",
+      "enabled": true
+    },
+    {
+      "id": "volvo-cars",
+      "name": "Volvo Cars",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Gothenburg HQ; software-defined vehicle",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Cloud AI Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.volvocars.com/intl/career/",
+      "enabled": true
+    },
+    {
+      "id": "ericsson",
+      "name": "Ericsson",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Telecom + AI; Sweden stronghold",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "MLOps Engineer",
+        "Cloud AI Architect"
+      ],
+      "careers": "https://www.ericsson.com/en/careers",
+      "enabled": true
+    },
+    {
+      "id": "abb",
+      "name": "ABB",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Industrial automation + AI",
+      "roles": [
+        "AI Solutions Architect",
+        "Industrial AI",
+        "Cloud AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://careers.abb/global/en/home",
+      "enabled": true
+    },
+    {
+      "id": "sandvik",
+      "name": "Sandvik",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Mining/industrial AI differentiator",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Data & AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.home.sandvik/en/careers/",
+      "enabled": true
+    },
+    {
+      "id": "hexagon",
+      "name": "Hexagon",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Industrial software + geospatial AI",
+      "roles": [
+        "AI Engineer",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://hexagon.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "quantumblack",
+      "name": "QuantumBlack",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "McKinsey AI; architecture + delivery",
+      "roles": [
+        "AI Solutions Architect",
+        "Forward Deployed Engineer",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.mckinsey.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "bcg-x",
+      "name": "BCG X",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "BCG tech/AI build unit",
+      "roles": [
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.bcg.com/x",
+      "enabled": true
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Bedrock/SA path; Nordic/EU coverage",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Generative AI Solutions Architect",
+        "Cloud AI Architect"
+      ],
+      "careers": "https://www.amazon.jobs/en/business_categories/amazon-web-services",
+      "enabled": true
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Azure OpenAI / Copilot ecosystem",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://careers.microsoft.com/",
+      "enabled": true
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Vertex AI; SA/FDE style roles",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer",
+        "Cloud AI Architect"
+      ],
+      "careers": "https://www.google.com/about/careers/applications/jobs/results/?q=Google%20Cloud",
+      "enabled": true
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "OCI + ODA / enterprise AI — direct experience fit",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Solutions Architect",
+        "Generative AI Solutions Architect"
+      ],
+      "careers": "https://www.oracle.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Enterprise AI/Joule; EU giant",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://jobs.sap.com/",
+      "enabled": true
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Einstein/Agentforce; SA ecosystem",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer"
+      ],
+      "careers": "https://careers.salesforce.com/",
+      "enabled": true
+    },
+    {
+      "id": "servicenow",
+      "name": "ServiceNow",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Enterprise workflow + Now Assist AI",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://careers.servicenow.com/",
+      "enabled": true
+    },
+    {
+      "id": "jetbrains",
+      "name": "JetBrains",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Dev tools + AI assistants; EU",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.jetbrains.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Stockholm gaming + ML",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://king.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "epidemic-sound",
+      "name": "Epidemic Sound",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Stockholm audio + ML catalog",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.epidemicsound.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "mentimeter",
+      "name": "Mentimeter",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Stockholm product co; flexible",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.mentimeter.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "northvolt",
+      "name": "Northvolt",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Battery industrial data/AI (check status)",
+      "roles": [
+        "AI Engineer",
+        "Data & AI Architect",
+        "MLOps Engineer"
+      ],
+      "careers": "https://northvolt.com/career/",
+      "enabled": false
+    },
+    {
+      "id": "scania",
+      "name": "Scania",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Heavy vehicle industrial AI Sweden",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Cloud AI Architect",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.scania.com/group/en/home/career.html",
+      "enabled": true
+    },
+    {
+      "id": "atlas-copco",
+      "name": "Atlas Copco",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Industrial equipment + digital twin AI",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.atlascopco.com/en/jobs",
+      "enabled": true
+    },
+    {
+      "id": "worldline",
+      "name": "Worldline",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "EU payments giant",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Data & AI Architect"
+      ],
+      "careers": "https://worldline.com/en/home/careers.html",
+      "enabled": true
+    },
+    {
+      "id": "visa",
+      "name": "Visa",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Payments network + AI fraud",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://usa.visa.com/careers.html",
+      "enabled": true
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Payments + AI decisioning",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://careers.mastercard.com/",
+      "enabled": true
+    },
+    {
+      "id": "swan",
+      "name": "Swan",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Embedded banking EU",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.swan.io/jobs",
+      "enabled": true
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "EU crypto security hardware/software",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.ledger.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "revolut-crypto-note",
+      "name": "Trading 212",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "EU retail trading platform",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.trading212.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Spend platform; selective EU hiring",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://ramp.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "brex",
+      "name": "Brex",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Corporate finance platform",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.brex.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "AI customer messaging; EU/UK",
+      "roles": [
+        "AI Engineer",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.intercom.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "typeform",
+      "name": "Typeform",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Barcelona product; AI forms",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.typeform.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "tolgee",
+      "name": "Phrase",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Localization + AI (ex-Memsource)",
+      "roles": [
+        "AI Engineer",
+        "LLM Engineer",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://phrase.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "ui-path",
+      "name": "UiPath",
+      "sector": "saas",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "RPA + agentic automation; SA roles",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Agentic AI",
+        "Forward Deployed Engineer"
+      ],
+      "careers": "https://www.uipath.com/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "automation-anywhere",
+      "name": "Automation Anywhere",
+      "sector": "saas",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Enterprise automation + AI agents",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Forward Deployed Engineer"
+      ],
+      "careers": "https://www.automationanywhere.com/company/careers",
+      "enabled": true
+    },
+    {
+      "id": "c3-ai",
+      "name": "C3 AI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Enterprise AI applications",
+      "roles": [
+        "AI Solutions Architect",
+        "Forward Deployed Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://c3.ai/careers/",
+      "enabled": true
+    },
+    {
+      "id": "hugging-note-replicate",
+      "name": "Replicate",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Model hosting/API for builders",
+      "roles": [
+        "AI Engineer",
+        "MLOps Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://replicate.com/about#careers",
+      "enabled": true
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Inference cloud for open models",
+      "roles": [
+        "Solutions Architect",
+        "AI Platform Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.together.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "remote-first",
+      "why": "Fast inference; SA/eng roles",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://fireworks.ai/careers",
+      "enabled": true
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "sector": "genai",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "LPU inference; selective EU",
+      "roles": [
+        "Solutions Architect",
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://groq.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "sector": "cloud",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Graph + GenAI; strong EU/Malmö DNA",
+      "roles": [
+        "Solutions Architect",
+        "AI Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://neo4j.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "sparrow",
+      "name": "Spotnana",
+      "sector": "saas",
+      "priority": "low",
+      "remote": "hybrid-eu",
+      "why": "Travel infrastructure; optional",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI"
+      ],
+      "careers": "https://www.spotnana.com/careers/",
+      "enabled": false
+    },
+    {
+      "id": "kapsch",
+      "name": "Capgemini",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "EU SI; Invent/AI practices",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.capgemini.com/careers/",
+      "enabled": true
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Song/AI delivery scale",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.accenture.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "epam",
+      "name": "EPAM",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Product eng + AI delivery EU",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Applied AI Engineer"
+      ],
+      "careers": "https://www.epam.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "siemens",
+      "name": "Siemens",
+      "sector": "industrial",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Industrial software + AI (Xcelerator)",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.siemens.com/global/en/company/jobs.html",
+      "enabled": true
+    },
+    {
+      "id": "schneider",
+      "name": "Schneider Electric",
+      "sector": "industrial",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Energy/industrial digital + AI",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Cloud AI Architect"
+      ],
+      "careers": "https://www.se.com/ww/en/about-us/careers/",
+      "enabled": true
+    },
+    {
+      "id": "danske",
+      "name": "Danske Bank",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Nordic bank AI/cloud programs",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://danskebank.com/careers",
+      "enabled": true
+    },
+    {
+      "id": "seb",
+      "name": "SEB",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Swedish bank; tech transformation",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://sebgroup.com/career",
+      "enabled": true
+    },
+    {
+      "id": "swedbank",
+      "name": "Swedbank",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Nordic banking + analytics",
+      "roles": [
+        "AI Solutions Architect",
+        "Data & AI Architect",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.swedbank.com/about-swedbank/career.html",
+      "enabled": true
+    },
+    {
+      "id": "handelsbanken",
+      "name": "Handelsbanken",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Swedish bank; selective tech roles",
+      "roles": [
+        "AI Solutions Architect",
+        "Solutions Architect",
+        "Data & AI Architect"
+      ],
+      "careers": "https://www.handelsbanken.com/en/about-the-group/career",
+      "enabled": true
+    },
+    {
+      "id": "nordea",
+      "name": "Nordea",
+      "sector": "fintech",
+      "priority": "high",
+      "remote": "hybrid-eu",
+      "why": "Largest Nordic bank; AI programs",
+      "roles": [
+        "AI Solutions Architect",
+        "Cloud AI Architect",
+        "Applied AI Engineer",
+        "Solutions Architect"
+      ],
+      "careers": "https://www.nordea.com/en/careers",
+      "enabled": true
+    },
+    {
+      "id": "ing",
+      "name": "ING",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Digital banking EU; AI/fraud",
+      "roles": [
+        "AI Solutions Architect",
+        "Applied AI Engineer",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.ing.jobs/",
+      "enabled": true
+    },
+    {
+      "id": "revolut-dupe-skip",
+      "name": "Lunar",
+      "sector": "fintech",
+      "priority": "medium",
+      "remote": "hybrid-eu",
+      "why": "Nordic neobank",
+      "roles": [
+        "AI Engineer",
+        "Software Engineer AI",
+        "MLOps Engineer"
+      ],
+      "careers": "https://www.lunar.app/en/careers",
+      "enabled": true
+    }
+  ]
+}

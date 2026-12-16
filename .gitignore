@@ -92,7 +92,10 @@ job_search_tracker.csv
 
 # Job Battery local outputs / personal CV text (do not publish)
 job_scraper/linkedin_runs/
+job_scraper/af_runs/
+job_scraper/target_company_runs/
 tools/_cv_extract.txt
+tools/_tmp_*.py
 
 
 # Gmail sync state (message IDs, subjects - personal data)

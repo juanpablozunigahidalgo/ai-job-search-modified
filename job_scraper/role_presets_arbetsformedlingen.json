@@ -1,0 +1,943 @@
+{
+  "version": 3,
+  "portal": "arbetsformedlingen",
+  "notes": "Strategic AF presets for Juan Pablo (Göteborg): GenAI/AI SA/LLMOps/industrial AI, 2026-2030. Geo hard-filtered via CLI municipality/region IDs. Broad architect/Flutter/React/PM titles disabled. Stockholm/Malmö off by default — enable only if open to relocate.",
+  "defaults": {
+    "jobage": 3,
+    "limit": 6
+  },
+  "roles": [
+    {
+      "id": "ai-solutions-architect",
+      "title": "AI Solutions Architect",
+      "tier": "core",
+      "why": "Current title + Bedrock/OCI enterprise delivery",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "senior-ai-solutions-architect",
+      "title": "Senior AI Solutions Architect",
+      "tier": "core",
+      "why": "Exact target from CV summary",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "genai-solutions-architect",
+      "title": "Generative AI Solutions Architect",
+      "tier": "core",
+      "why": "GenAI-labelled architect postings (banks/pharma/retail)",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "solution-architect",
+      "title": "Solution Architect",
+      "tier": "core",
+      "why": "Broad SA title — filter AI/cloud later",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "solutions-architect",
+      "title": "Solutions Architect",
+      "tier": "core",
+      "why": "US/UK plural spelling common in SE English ads",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "losningsarkitekt-ai",
+      "title": "Lösningsarkitekt AI",
+      "tier": "core",
+      "why": "Swedish literal for solutions architect AI",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "losningsarkitekt",
+      "title": "Lösningsarkitekt",
+      "tier": "core",
+      "why": "Enterprise SA without AI suffix",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "ai-arkitekt",
+      "title": "AI-arkitekt",
+      "tier": "core",
+      "why": "Short Swedish form in local ads",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "systemarkitekt",
+      "title": "Systemarkitekt",
+      "tier": "core",
+      "why": "Systems architecture → AI platform bridge",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "it-arkitekt",
+      "title": "IT-arkitekt",
+      "tier": "core",
+      "why": "Public sector + consultancies SE",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "mjukvaruarkitekt",
+      "title": "Mjukvaruarkitekt",
+      "tier": "growth",
+      "why": "Software architect — wide SE net",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "applikationsarkitekt",
+      "title": "Applikationsarkitekt",
+      "tier": "growth",
+      "why": "App architecture + GenAI delivery overlap",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "integrationsarkitekt",
+      "title": "Integrationsarkitekt",
+      "tier": "growth",
+      "why": "Legacy + RAG/API — Oracle EU strength",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "ai-integration-architect",
+      "title": "AI Integration Architect",
+      "tier": "growth",
+      "why": "LangChain/RAG into legacy systems",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "cloudarkitekt",
+      "title": "Cloudarkitekt",
+      "tier": "core",
+      "why": "AWS/OCI/Azure certs + architecture",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "molnarkitekt",
+      "title": "Molnarkitekt",
+      "tier": "nordic",
+      "why": "Swedish cloud architect label",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "cloud-architect",
+      "title": "Cloud Architect",
+      "tier": "core",
+      "why": "English cloud architecture roles in SE",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "cloud-ai-architect",
+      "title": "Cloud AI Architect",
+      "tier": "core",
+      "why": "Cloud + GenAI narrative (AWS/OCI)",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "aws-solutions-architect",
+      "title": "AWS Solutions Architect",
+      "tier": "growth",
+      "why": "Bedrock/Lambda/Danske-style delivery",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "aws-ai-architect",
+      "title": "AWS AI Architect",
+      "tier": "growth",
+      "why": "Bedrock Agents heavy roles",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "azure-solutions-architect",
+      "title": "Azure Solutions Architect",
+      "tier": "adjacent",
+      "why": "Lynk & Co Azure background + Udacity ML Azure",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "oracle-cloud-architect",
+      "title": "Oracle Cloud Architect",
+      "tier": "growth",
+      "why": "OCI Architect Associate + GenAI Specialist path",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "data-ai-architect",
+      "title": "Data & AI Architect",
+      "tier": "core",
+      "why": "Nordic consulting: BI + GenAI bridge",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "data-ai-arkitekt",
+      "title": "Data & AI-arkitekt",
+      "tier": "core",
+      "why": "Swedish spelling of Data & AI Architect",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "enterprise-architect",
+      "title": "Enterprise Architect",
+      "tier": "senior",
+      "why": "Strategy + tech; Chalmers innovation angle",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "enterprise-arkitekt",
+      "title": "Enterprise-arkitekt",
+      "tier": "senior",
+      "why": "Swedish EA title in large orgs",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "enterprise-architect-ai",
+      "title": "Enterprise Architect AI",
+      "tier": "senior",
+      "why": "EA with AI mandate",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "ai-engineer",
+      "title": "AI Engineer",
+      "tier": "core",
+      "why": "Current dual title; LLM agents/RAG/FastAPI",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "ai-ingenjor",
+      "title": "AI-ingenjör",
+      "tier": "core",
+      "why": "Hands-on LLM/agents in Swedish",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "generative-ai-engineer",
+      "title": "Generative AI Engineer",
+      "tier": "core",
+      "why": "Common EU GenAI eng title",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "generativ-ai-ingenjor",
+      "title": "Generativ AI-ingenjör",
+      "tier": "core",
+      "why": "Swedish GenAI engineer",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "applied-ai-engineer",
+      "title": "Applied AI Engineer",
+      "tier": "core",
+      "why": "Production GenAI (not research-only)",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "llm-engineer",
+      "title": "LLM Engineer",
+      "tier": "core",
+      "why": "Narrow GenAI depth roles",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "llm-ingenjor",
+      "title": "LLM-ingenjör",
+      "tier": "growth",
+      "why": "Emerging bilingual SE title",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "agentic-ai-engineer",
+      "title": "Agentic AI Engineer",
+      "tier": "growth",
+      "why": "Bedrock Agents / multi-agent work you ship",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "agentic-ai",
+      "title": "Agentic AI",
+      "tier": "growth",
+      "why": "Keyword search for agentic postings",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "tier": "core",
+      "why": "Udacity ML + LSTM/IKEA + Halmstad certs",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "maskininlarning-ingenjor",
+      "title": "Maskininlärningsingenjör",
+      "tier": "core",
+      "why": "Swedish ML engineer — wide Platsbanken net",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "mlops-engineer",
+      "title": "MLOps Engineer",
+      "tier": "core",
+      "why": "MLflow/Prefect LLMOps at Redcare",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "mlops-ingenjor",
+      "title": "MLOps-ingenjör",
+      "tier": "growth",
+      "why": "Swedish MLOps label",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "llmops-engineer",
+      "title": "LLMOps Engineer",
+      "tier": "growth",
+      "why": "GenAI governance/deploy — scarce",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "ai-platform-engineer",
+      "title": "AI Platform Engineer",
+      "tier": "growth",
+      "why": "Platform + LLMOps career capital",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "utvecklare-ai",
+      "title": "Utvecklare AI",
+      "tier": "core",
+      "why": "Short SE form frequent on Platsbanken",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "full-stack-ai-engineer",
+      "title": "Full Stack AI Engineer",
+      "tier": "core",
+      "why": "TS/React + Python AI combo",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "ai-product-engineer",
+      "title": "AI Product Engineer",
+      "tier": "growth",
+      "why": "Flutter/React + LLM product (Gettashower)",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "staff-ai-engineer",
+      "title": "Staff AI Engineer",
+      "tier": "senior",
+      "why": "Senior IC without people-mgmt",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "principal-ai-engineer",
+      "title": "Principal AI Engineer",
+      "tier": "senior",
+      "why": "Stretch IC title",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "conversational-ai-architect",
+      "title": "Conversational AI Architect",
+      "tier": "adjacent",
+      "why": "ODA / Digital Assistant / banking agents",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "conversational-ai-engineer",
+      "title": "Conversational AI Engineer",
+      "tier": "adjacent",
+      "why": "Chat/voice agents hands-on",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "dialogassistent",
+      "title": "Dialogassistent",
+      "tier": "adjacent",
+      "why": "Swedish digital assistant / chatbot roles",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "chatbot-utvecklare",
+      "title": "Chatbot-utvecklare",
+      "tier": "adjacent",
+      "why": "SE chatbot developer postings",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "rag-engineer",
+      "title": "RAG Engineer",
+      "tier": "growth",
+      "why": "LangChain/RAG agents — Oracle + Bedrock",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "prompt-engineer",
+      "title": "Prompt Engineer",
+      "tier": "adjacent",
+      "why": "Sometimes listed; usually weak alone — keep off by default",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "ai-consultant",
+      "title": "AI Consultant",
+      "tier": "adjacent",
+      "why": "Oracle/Capgemini-style delivery",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "ai-konsult",
+      "title": "AI-konsult",
+      "tier": "adjacent",
+      "why": "Swedish consulting label",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "konsult-ai",
+      "title": "Konsult AI",
+      "tier": "adjacent",
+      "why": "Inverted SE phrasing in ads",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "genai-consultant",
+      "title": "Generative AI Consultant",
+      "tier": "adjacent",
+      "why": "GenAI consulting English",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "generativ-ai-konsult",
+      "title": "Generativ AI-konsult",
+      "tier": "adjacent",
+      "why": "Swedish GenAI consultant",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "management-consultant-ai",
+      "title": "Management Consultant AI",
+      "tier": "adjacent",
+      "why": "Chalmers MEI + Oracle business bridging",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "ai-tech-architect",
+      "title": "AI Tech Architect",
+      "tier": "senior",
+      "why": "Big consulting tech architect title",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "solution-architect-agentic-ai",
+      "title": "Solution Architect Agentic AI",
+      "tier": "growth",
+      "why": "Emerging Cognizant-style pattern",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "digitaliseringsarkitekt",
+      "title": "Digitaliseringsarkitekt",
+      "tier": "differentiator",
+      "why": "Public sector digital transformation SE",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "digital-strateg",
+      "title": "Digital strateg",
+      "tier": "adjacent",
+      "why": "Digital strategy (CV competency) — SE orgs",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "innovation-manager",
+      "title": "Innovation Manager",
+      "tier": "adjacent",
+      "why": "Chalmers MEI + Antler founder path",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "innovationsledare",
+      "title": "Innovationsledare",
+      "tier": "adjacent",
+      "why": "Swedish innovation lead",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "industrial-ai-engineer",
+      "title": "Industrial AI Engineer",
+      "tier": "differentiator",
+      "why": "Mechanical + Volvo/mining — rare combo",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "industriell-ai-ingenjor",
+      "title": "Industriell AI-ingenjör",
+      "tier": "differentiator",
+      "why": "Swedish industrial AI",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "manufacturing-ai-engineer",
+      "title": "Manufacturing AI Engineer",
+      "tier": "differentiator",
+      "why": "Smart factory / Industry 5.0 SE",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "digital-twin-engineer",
+      "title": "Digital Twin Engineer",
+      "tier": "differentiator",
+      "why": "Heavy eng + software future",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "digital-tvilling",
+      "title": "Digital tvilling",
+      "tier": "differentiator",
+      "why": "Swedish digital twin keyword",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "automationsingenjor",
+      "title": "Automationsingenjör",
+      "tier": "differentiator",
+      "why": "Industrial automation overlap",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "processforbattring",
+      "title": "Processförbättringsingenjör",
+      "tier": "adjacent",
+      "why": "CV target: Process Improvement Engineer",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "process-improvement-engineer",
+      "title": "Process Improvement Engineer",
+      "tier": "adjacent",
+      "why": "Explicit CV target role",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "business-analyst",
+      "title": "Business Analyst",
+      "tier": "adjacent",
+      "why": "CV target; BA + AI bridging",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "verksamhetsanalytiker",
+      "title": "Verksamhetsanalytiker",
+      "tier": "adjacent",
+      "why": "Swedish BA title",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "affarsanalytiker",
+      "title": "Affärsanalytiker",
+      "tier": "adjacent",
+      "why": "Swedish business analyst variant",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "dataingenjor",
+      "title": "Dataingenjör",
+      "tier": "adjacent",
+      "why": "Pipelines/platform next to AI",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "data-engineer",
+      "title": "Data Engineer",
+      "tier": "adjacent",
+      "why": "English DE roles in SE tech",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "data-scientist",
+      "title": "Data Scientist",
+      "tier": "adjacent",
+      "why": "Still common on Platsbanken",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "dataanalytiker",
+      "title": "Dataanalytiker",
+      "tier": "adjacent",
+      "why": "Wide net; filter seniority later",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "bi-utvecklare",
+      "title": "BI-utvecklare",
+      "tier": "adjacent",
+      "why": "Power BI/DAX consulting background",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "power-bi-utvecklare",
+      "title": "Power BI-utvecklare",
+      "tier": "adjacent",
+      "why": "Volvo/Upwork BI track",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "fullstackutvecklare",
+      "title": "Fullstackutvecklare",
+      "tier": "adjacent",
+      "why": "React/TS/Flutter path — Lynk & Co",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "full-stack-developer",
+      "title": "Full Stack Developer",
+      "tier": "adjacent",
+      "why": "English fullstack in SE",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "systemutvecklare",
+      "title": "Systemutvecklare",
+      "tier": "adjacent",
+      "why": "Very common SE title — noisy",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "backendutvecklare",
+      "title": "Backendutvecklare",
+      "tier": "adjacent",
+      "why": "Python/FastAPI adjacent",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "python-utvecklare",
+      "title": "Python-utvecklare",
+      "tier": "adjacent",
+      "why": "Python backend/AI adjacency",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "devops-ingenjor",
+      "title": "DevOps-ingenjör",
+      "tier": "growth",
+      "why": "Docker/CI-CD near LLMOps",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "platform-engineer",
+      "title": "Platform Engineer",
+      "tier": "growth",
+      "why": "English platform roles in SE tech",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "cloud-engineer",
+      "title": "Cloud Engineer",
+      "tier": "adjacent",
+      "why": "AWS/OCI/Azure hands-on",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "molningenjor",
+      "title": "Molningenjör",
+      "tier": "adjacent",
+      "why": "Swedish cloud engineer",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "teknisk-projektledare",
+      "title": "Teknisk projektledare",
+      "tier": "adjacent",
+      "why": "Tech PM without full people-mgmt",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "projektledare-ai",
+      "title": "Projektledare AI",
+      "tier": "adjacent",
+      "why": "AI project lead SE",
+      "horizon": "2026-2027",
+      "enabled": true
+    },
+    {
+      "id": "produktagare-ai",
+      "title": "Produktägare AI",
+      "tier": "adjacent",
+      "why": "AI product owner",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "product-owner-ai",
+      "title": "Product Owner AI",
+      "tier": "adjacent",
+      "why": "English AI PO",
+      "horizon": "2027",
+      "enabled": true
+    },
+    {
+      "id": "software-architect",
+      "title": "Software Architect",
+      "tier": "growth",
+      "why": "English SA in SE tech companies",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "technical-architect",
+      "title": "Technical Architect",
+      "tier": "growth",
+      "why": "Consulting/enterprise TA title",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "teknisk-arkitekt",
+      "title": "Teknisk arkitekt",
+      "tier": "growth",
+      "why": "Swedish technical architect",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "fraud-detection",
+      "title": "Fraud Detection",
+      "tier": "differentiator",
+      "why": "IKEA/AWS fraud framework experience",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "forecasting",
+      "title": "Forecasting Engineer",
+      "tier": "differentiator",
+      "why": "LSTM retail forecasting (IKEA)",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "nlp-engineer",
+      "title": "NLP Engineer",
+      "tier": "adjacent",
+      "why": "LLM/RAG adjacent classical NLP",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "computer-vision-engineer",
+      "title": "Computer Vision Engineer",
+      "tier": "adjacent",
+      "why": "ID image recognition / OCI Vision",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "mobile-developer-flutter",
+      "title": "Flutter Developer",
+      "tier": "adjacent",
+      "why": "Gettashower Flutter/Dart/Supabase",
+      "horizon": "2026",
+      "enabled": true
+    },
+    {
+      "id": "react-utvecklare",
+      "title": "React-utvecklare",
+      "tier": "adjacent",
+      "why": "Lynk & Co / Upwork React path",
+      "horizon": "2026",
+      "enabled": true
+    }
+  ],
+  "locations": [
+    {
+      "id": "se-got",
+      "label": "Göteborg",
+      "region": "SE",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "se-mol",
+      "label": "Mölndal",
+      "region": "SE",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "se-vg",
+      "label": "Västra Götaland",
+      "region": "SE",
+      "country": "SE",
+      "enabled": true
+    },
+    {
+      "id": "se-sto",
+      "label": "Stockholm",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-mma",
+      "label": "Malmö",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-upp",
+      "label": "Uppsala",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-lin",
+      "label": "Linköping",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-lun",
+      "label": "Lund",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-ume",
+      "label": "Umeå",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-ore",
+      "label": "Örebro",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-vax",
+      "label": "Växjö",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-hel",
+      "label": "Helsingborg",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-jon",
+      "label": "Jönköping",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    },
+    {
+      "id": "se-kar",
+      "label": "Karlstad",
+      "region": "SE",
+      "country": "SE",
+      "enabled": false
+    }
+  ]
+}
